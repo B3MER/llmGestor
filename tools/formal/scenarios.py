@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import subprocess
 import sys
 
 GESTOR_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -8,6 +9,7 @@ FORMAL_DIR = os.path.dirname(__file__)
 if FORMAL_DIR not in sys.path:
     sys.path.insert(0, FORMAL_DIR)
 
+from compile_model import compile_project
 from run_alloy import run_alloy
 from run_tla import run_tla
 from selector import select_tools
@@ -43,6 +45,14 @@ def run_scenarios(project, scenario_id=None, execute=False, write_diagram=False)
         diag_path = os.path.join(specs_dir, "flow_diagram.md")
         with open(diag_path, "w", encoding="utf-8") as f:
             f.write(render_mermaid(project, data))
+
+    if execute:
+        extract_script = os.path.join(GESTOR_ROOT, project, "scripts", "extract_flow.py")
+        if os.path.exists(extract_script):
+            subprocess.run([sys.executable, extract_script], capture_output=True, text=True)
+        model_json = os.path.join(specs_dir, "flow_model.json")
+        if os.path.exists(model_json):
+            compile_project(project)
 
     results = []
     for sc in data.get("scenarios", []):

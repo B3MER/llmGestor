@@ -1,0 +1,433 @@
+{
+  "project": "alcoholimetro",
+  "mutations": [
+    {
+      "name": "jornada",
+      "viewset": "AlcJornadaViewSet",
+      "emits_global": true,
+      "emits_scoped": true,
+      "emitted_resources": [
+        "jornada"
+      ]
+    },
+    {
+      "name": "jornada-comision",
+      "viewset": "AlcUbicacionComisionViewSet",
+      "emits_global": true,
+      "emits_scoped": true,
+      "emitted_resources": [
+        "jornada-comision",
+        "jornada-incidencia",
+        "jornada-incidencia-transporte"
+      ]
+    },
+    {
+      "name": "jornada-personal",
+      "viewset": "AlcJornadaPersonalViewSet",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "jornada-personal"
+      ]
+    },
+    {
+      "name": "jornada-personal-apoyo",
+      "viewset": "AlcJornadaPersonalApoyoViewSet",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "jornada-personal-apoyo"
+      ]
+    },
+    {
+      "name": "jornada-incidencia",
+      "viewset": "AlcIncidenciaViewSet",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "jornada-incidencia"
+      ]
+    },
+    {
+      "name": "jornada-incidencia-transporte",
+      "viewset": "AlcIncidenciaTransporteViewSet",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "jornada-incidencia-transporte"
+      ]
+    },
+    {
+      "name": "jornada-conductor",
+      "viewset": "AlcConductorViewSet",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "jornada-conductor"
+      ]
+    },
+    {
+      "name": "jornada-vehiculo-ciudadano",
+      "viewset": "AlcVehiculoCiudadanoViewSet",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "jornada-vehiculo-ciudadano",
+        "jornada-incidencia",
+        "jornada-incidencia-transporte"
+      ]
+    },
+    {
+      "name": "jornada-prueba",
+      "viewset": "AlcPruebaViewSet",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "jornada-prueba",
+        "jornada-incidencia",
+        "jornada-incidencia-transporte"
+      ]
+    },
+    {
+      "name": "jornada-remision",
+      "viewset": "AlcRemisionViewSet",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "jornada-remision",
+        "jornada-incidencia",
+        "jornada-incidencia-transporte"
+      ]
+    },
+    {
+      "name": "jornada-ontario",
+      "viewset": "AlcOntarioViewSet",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "jornada-ontario",
+        "jornada-incidencia",
+        "jornada-incidencia-transporte"
+      ]
+    },
+    {
+      "name": "jornada-designado",
+      "viewset": "AlcDesignadoViewSet",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "jornada-designado",
+        "jornada-incidencia",
+        "jornada-incidencia-transporte"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "name": "AvanzadaInicial.tsx",
+      "keeps_tabs_mounted": false,
+      "has_focus_guard": true,
+      "listeners": [
+        {
+          "resource": "jornada-incidencia",
+          "invalidates": [
+            "jornada-incidencia"
+          ]
+        },
+        {
+          "resource": "jornada-incidencia-transporte",
+          "invalidates": [
+            "jornada-incidencia-transporte"
+          ]
+        },
+        {
+          "resource": "jornada-comision",
+          "invalidates": [
+            "jornada-comision"
+          ]
+        },
+        {
+          "resource": "jornada-prueba",
+          "invalidates": [
+            "jornada-incidencia-resumen",
+            "jornada-incidencia",
+            "jornada-incidencia-transporte"
+          ]
+        },
+        {
+          "resource": "jornada-remision",
+          "invalidates": [
+            "jornada-incidencia-resumen",
+            "jornada-incidencia",
+            "jornada-incidencia-transporte"
+          ]
+        },
+        {
+          "resource": "jornada-ontario",
+          "invalidates": [
+            "jornada-incidencia-resumen",
+            "jornada-incidencia",
+            "jornada-incidencia-transporte"
+          ]
+        },
+        {
+          "resource": "jornada-designado",
+          "invalidates": [
+            "jornada-incidencia-resumen",
+            "jornada-incidencia",
+            "jornada-incidencia-transporte"
+          ]
+        },
+        {
+          "resource": "jornada-conductor",
+          "invalidates": [
+            "jornada-incidencia-resumen"
+          ]
+        },
+        {
+          "resource": "jornada-vehiculo-ciudadano",
+          "invalidates": [
+            "jornada-incidencia-resumen",
+            "jornada-incidencia",
+            "jornada-incidencia-transporte"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AvanzadaInicial.web.tsx",
+      "keeps_tabs_mounted": true,
+      "has_focus_guard": true,
+      "listeners": [
+        {
+          "resource": "jornada-incidencia",
+          "invalidates": [
+            "jornada-resumen"
+          ]
+        },
+        {
+          "resource": "jornada-incidencia-transporte",
+          "invalidates": [
+            "jornada-resumen"
+          ]
+        },
+        {
+          "resource": "jornada-comision",
+          "invalidates": [
+            "jornada-comision"
+          ]
+        },
+        {
+          "resource": "jornada-prueba",
+          "invalidates": [
+            "jornada-resumen"
+          ]
+        },
+        {
+          "resource": "jornada-remision",
+          "invalidates": [
+            "jornada-resumen"
+          ]
+        },
+        {
+          "resource": "jornada-ontario",
+          "invalidates": [
+            "jornada-resumen"
+          ]
+        },
+        {
+          "resource": "jornada-designado",
+          "invalidates": [
+            "jornada-resumen"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ServiciosInicial.tsx",
+      "keeps_tabs_mounted": false,
+      "has_focus_guard": true,
+      "listeners": [
+        {
+          "resource": "jornada",
+          "invalidates": [
+            "jornada"
+          ]
+        },
+        {
+          "resource": "jornada-comision",
+          "invalidates": [
+            "jornada-comision"
+          ]
+        },
+        {
+          "resource": "jornada-personal",
+          "invalidates": [
+            "jornada-personal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ServiciosInicial.web.tsx",
+      "keeps_tabs_mounted": true,
+      "has_focus_guard": true,
+      "listeners": [
+        {
+          "resource": "jornada",
+          "invalidates": [
+            "jornada"
+          ]
+        },
+        {
+          "resource": "jornada-comision",
+          "invalidates": [
+            "jornada-comision"
+          ]
+        },
+        {
+          "resource": "jornada-personal",
+          "invalidates": [
+            "jornada-personal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IncidenciasInicial.tsx",
+      "keeps_tabs_mounted": false,
+      "has_focus_guard": true,
+      "listeners": [
+        {
+          "resource": "jornada-prueba",
+          "invalidates": [
+            "jornada-resumen"
+          ]
+        },
+        {
+          "resource": "jornada-remision",
+          "invalidates": [
+            "jornada-prueba"
+          ]
+        },
+        {
+          "resource": "jornada-ontario",
+          "invalidates": [
+            "jornada-prueba"
+          ]
+        },
+        {
+          "resource": "jornada-designado",
+          "invalidates": [
+            "jornada-prueba"
+          ]
+        },
+        {
+          "resource": "jornada-conductor",
+          "invalidates": [
+            "jornada-conductor"
+          ]
+        },
+        {
+          "resource": "jornada-vehiculo-ciudadano",
+          "invalidates": [
+            "jornada-vehiculo-ciudadano"
+          ]
+        },
+        {
+          "resource": "jornada-personal",
+          "invalidates": [
+            "jornada-personal"
+          ]
+        },
+        {
+          "resource": "jornada-comision",
+          "invalidates": [
+            "jornada-comision"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IncidenciasInicial.web.tsx",
+      "keeps_tabs_mounted": true,
+      "has_focus_guard": true,
+      "listeners": [
+        {
+          "resource": "jornada-prueba",
+          "invalidates": [
+            "jornada-prueba"
+          ]
+        },
+        {
+          "resource": "jornada-comision",
+          "invalidates": [
+            "jornada-comision"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GestionInicial.tsx",
+      "keeps_tabs_mounted": false,
+      "has_focus_guard": true,
+      "listeners": [
+        {
+          "resource": "jornada-personal",
+          "invalidates": [
+            "jornada-personal"
+          ]
+        },
+        {
+          "resource": "jornada-personal-apoyo",
+          "invalidates": [
+            "jornada-personal-apoyo"
+          ]
+        },
+        {
+          "resource": "jornada-comision",
+          "invalidates": [
+            "jornada-comision"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GestionInicial.web.tsx",
+      "keeps_tabs_mounted": true,
+      "has_focus_guard": true,
+      "listeners": [
+        {
+          "resource": "jornada-personal",
+          "invalidates": [
+            "jornada-personal"
+          ]
+        },
+        {
+          "resource": "jornada-personal-apoyo",
+          "invalidates": [
+            "jornada-personal-apoyo"
+          ]
+        },
+        {
+          "resource": "jornada-comision",
+          "invalidates": [
+            "jornada-comision"
+          ]
+        }
+      ]
+    }
+  ],
+  "offline_mutations": [
+    {
+      "view": "IncidenciasInicial.tsx",
+      "handler": "handleSuccessSave",
+      "has_offline_fallback": false
+    },
+    {
+      "view": "GestionInicial.tsx",
+      "handler": "handleSuccessSave",
+      "has_offline_fallback": false
+    }
+  ]
+}

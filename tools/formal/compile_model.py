@@ -1,0 +1,213 @@
+import json
+import os
+import re
+import sys
+
+GESTOR_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+
+def safe_id(name):
+    return re.sub(r"[^a-zA-Z0-9_]", "_", name)
+
+
+def compile_alloy(model, out_als):
+    mutations = model.get("mutations", [])
+    views = model.get("views", [])
+
+    event_sigs = []
+    fact_lines = []
+
+    for m in mutations:
+        eid = "Ev_" + safe_id(m["name"])
+        event_sigs.append(eid)
+        if m.get("emits_global"):
+            fact_lines.append(f"    {eid} in EventEmitter.emitsOnGlobal")
+        if m.get("emits_scoped"):
+            fact_lines.append(f"    {eid} in EventEmitter.emitsOnCommission")
+
+    view_sigs = []
+    for v in views:
+        vid = "View_" + safe_id(v["name"])
+        view_sigs.append(vid)
+        runtime = "WebClient" if v.get("keeps_tabs_mounted") else "MobileClient"
+        guard = "True" if v.get("has_focus_guard") else "False"
+        fact_lines.append(f"    {vid}.runtime = {runtime}")
+        fact_lines.append(f"    {vid}.hasFocusGuard = {guard}")
+
+    als_lines = [
+        "module compiled_topology",
+        "",
+        "abstract sig Channel {}",
+        "one sig GlobalBroadcast extends Channel {}",
+        "sig CommissionChannel extends Channel {}",
+        "",
+        "abstract sig ClientRuntime {",
+        "    subscribed: set Channel,",
+        "    keepsTabsMounted: one Bool",
+        "}",
+        "one sig MobileClient, WebClient extends ClientRuntime {}",
+        "",
+        "abstract sig Bool {}",
+        "one sig True, False extends Bool {}",
+        "",
+        "sig ScreenView {",
+        "    runtime: one ClientRuntime,",
+        "    hasFocusGuard: one Bool",
+        "}",
+    ]
+    for vs in view_sigs:
+        als_lines.append(f"one sig {vs} extends ScreenView {{}}")
+
+    als_lines.extend([
+        "",
+        "one sig EventEmitter {",
+        "    emitsOnGlobal: set DomainEvent,",
+        "    emitsOnCommission: set DomainEvent",
+        "}",
+        "",
+        "abstract sig DomainEvent {}",
+    ])
+    for es in event_sigs:
+        als_lines.append(f"one sig {es} extends DomainEvent {{}}")
+
+    als_lines.extend([
+        "",
+        "fact RuntimeConfig {",
+        "    MobileClient.keepsTabsMounted = False",
+        "    WebClient.keepsTabsMounted = True",
+        "    GlobalBroadcast in WebClient.subscribed",
+        "    some cc: CommissionChannel | cc in WebClient.subscribed",
+    ])
+    als_lines.extend(fact_lines)
+    als_lines.extend([
+        "}",
+        "",
+        "pred NoDuplicateBroadcast {",
+        "    all e: DomainEvent |",
+        "        not (e in EventEmitter.emitsOnGlobal and e in EventEmitter.emitsOnCommission and",
+        "             some c: ClientRuntime | GlobalBroadcast in c.subscribed and some cc: CommissionChannel | cc in c.subscribed)",
+        "}",
+        "",
+        "pred NoUnprotectedMountedScreen {",
+        "    all s: ScreenView |",
+        "        s.runtime.keepsTabsMounted = True implies s.hasFocusGuard = True",
+        "}",
+        "",
+        "assert TopologySafe {",
+        "    NoDuplicateBroadcast and NoUnprotectedMountedScreen",
+        "}",
+        "",
+        f"check TopologySafe for {max(5, len(event_sigs) + len(view_sigs) + 2)}",
+        "",
+    ])
+
+    with open(out_als, "w", encoding="utf-8") as f:
+        f.write("\n".join(als_lines))
+
+
+def compile_tla(model, out_tla, out_cfg):
+    mutations = model.get("mutations", [])
+    views = model.get("views", [])
+    offline_checks = model.get("offline_mutations", [])
+
+    max_fanout = 1
+    fanout_details = []
+    for m in mutations:
+        emitted = set(m.get("emitted_resources", []))
+        for v in views:
+            q_counts = {}
+            for listener in v.get("listeners", []):
+                if listener["resource"] in emitted:
+                    for qk in listener.get("invalidates", []):
+                        q_counts[qk] = q_counts.get(qk, 0) + 1
+            for qk, cnt in q_counts.items():
+                if cnt > max_fanout:
+                    max_fanout = cnt
+                if cnt > 1:
+                    fanout_details.append(f"{m['name']}->{v['name']}:{qk}={cnt}")
+
+    all_offline_ok = "TRUE" if all(o.get("has_offline_fallback", False) for o in offline_checks) else "FALSE"
+
+    tla_lines = [
+        "---- MODULE concurrency ----",
+        "EXTENDS Naturals",
+        "",
+        "CONSTANTS MaxMutations, MaxFanoutPerMutation, AllOfflineFallbacksPresent",
+        "",
+        "VARIABLES mutations, webGets, offlineOk",
+        "",
+        "Init ==",
+        "    /\\ mutations = 0",
+        "    /\\ webGets = 0",
+        "    /\\ offlineOk = AllOfflineFallbacksPresent",
+        "",
+        "MutateOnline ==",
+        "    /\\ mutations < MaxMutations",
+        "    /\\ mutations' = mutations + 1",
+        "    /\\ webGets' = webGets + MaxFanoutPerMutation",
+        "    /\\ UNCHANGED offlineOk",
+        "",
+        "Next == MutateOnline",
+        "",
+        "AtMostOneGetPerMutation ==",
+        "    webGets <= mutations",
+        "",
+        "OfflineNeverDropped ==",
+        "    offlineOk = TRUE",
+        "",
+        "====",
+        "",
+    ]
+
+    cfg_lines = [
+        "CONSTANTS",
+        "    MaxMutations = 2",
+        f"    MaxFanoutPerMutation = {max_fanout}",
+        f"    AllOfflineFallbacksPresent = {all_offline_ok}",
+        "",
+        "INIT Init",
+        "NEXT Next",
+        "",
+        "INVARIANT AtMostOneGetPerMutation",
+        "INVARIANT OfflineNeverDropped",
+        "",
+    ]
+
+    with open(out_tla, "w", encoding="utf-8") as f:
+        f.write("\n".join(tla_lines))
+    with open(out_cfg, "w", encoding="utf-8") as f:
+        f.write("\n".join(cfg_lines))
+    return max_fanout, all_offline_ok == "TRUE", fanout_details
+
+
+def compile_project(project):
+    specs_dir = os.path.join(GESTOR_ROOT, project, "specs")
+    model_path = os.path.join(specs_dir, "flow_model.json")
+    if not os.path.exists(model_path):
+        print(json.dumps({"status": "ERROR", "message": f"No existe {model_path}"}))
+        sys.exit(1)
+
+    with open(model_path, "r", encoding="utf-8") as f:
+        model = json.load(f)
+
+    out_als = os.path.join(specs_dir, "topology.als")
+    out_tla = os.path.join(specs_dir, "concurrency.tla")
+    out_cfg = os.path.join(specs_dir, "concurrency.cfg")
+
+    compile_alloy(model, out_als)
+    max_fanout, offline_ok, fanout_details = compile_tla(model, out_tla, out_cfg)
+
+    print(json.dumps({
+        "status": "OK",
+        "project": project,
+        "max_fanout": max_fanout,
+        "fanout_details": fanout_details,
+        "all_offline_fallbacks_present": offline_ok,
+    }, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print(json.dumps({"status": "ERROR", "message": "Uso: compile_model.py <proyecto>"}))
+        sys.exit(1)
+    compile_project(sys.argv[1])
