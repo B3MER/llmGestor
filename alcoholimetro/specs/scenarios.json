@@ -27,6 +27,60 @@
       "tla_spec": "concurrency_offline.tla",
       "tla_cfg": "concurrency_offline.cfg",
       "invariants": ["OfflineNeverDropped"]
+    },
+    {
+      "id": "escenario_token_expirado_rafaga",
+      "name": "Expiracion de JWT bajo rafaga concurrente",
+      "description": "Validar single-flight token refresh sin bucles 401 ni rafagas duplicadas",
+      "tools": ["tla_plus"],
+      "tla_spec": "concurrency_fanout.tla",
+      "tla_cfg": "concurrency_fanout.cfg",
+      "invariants": ["AtMostOneGetPerMutation"]
+    },
+    {
+      "id": "escenario_edicion_concurrente_409",
+      "name": "Edicion y borrado concurrente entre 2 tecnicos y supervisor",
+      "description": "Validar bloqueo optimista update_at (409 Conflict) y presencia en vivo",
+      "tools": ["tla_plus"],
+      "tla_spec": "concurrency_offline.tla",
+      "tla_cfg": "concurrency_offline.cfg",
+      "invariants": ["OfflineNeverDropped"]
+    },
+    {
+      "id": "escenario_reconexion_ws",
+      "name": "Reconexion WS y cambio de punto sin suscripciones residuales",
+      "description": "Validar limpieza de subscribedIds y cero listeners duplicados tras reconexion",
+      "tools": ["alloy", "tla_plus"],
+      "alloy_spec": "topology.als",
+      "tla_spec": "concurrency_fanout.tla",
+      "tla_cfg": "concurrency_fanout.cfg",
+      "invariants": ["NoUnprotectedMountedScreen", "AtMostOneGetPerMutation"]
+    },
+    {
+      "id": "escenario_cierre_jornada",
+      "name": "Cierre masivo de jornada con 18 puntos",
+      "description": "Validar que el cierre de jornada no dispare N refetches en cascada en Web",
+      "tools": ["alloy", "tla_plus"],
+      "alloy_spec": "topology.als",
+      "tla_spec": "concurrency_fanout.tla",
+      "tla_cfg": "concurrency_fanout.cfg",
+      "invariants": ["NoDuplicateBroadcast", "AtMostOneGetPerMutation"]
+    },
+    {
+      "id": "escenario_aislamiento_permisos",
+      "name": "Aislamiento de permisos Tecnico vs Admin",
+      "description": "Validar aislamiento por comision activa y bloqueo en puntos cerrados",
+      "tools": ["alloy"],
+      "alloy_spec": "topology.als",
+      "invariants": ["NoDuplicateBroadcast"]
+    },
+    {
+      "id": "escenario_soft_delete_integridad",
+      "name": "Integridad referencial de soft-delete",
+      "description": "Validar que no queden registros hijos activos bajo padres desactivados",
+      "tools": ["alloy"],
+      "alloy_spec": "topology.als",
+      "invariants": ["NoDuplicateBroadcast"]
     }
   ]
 }

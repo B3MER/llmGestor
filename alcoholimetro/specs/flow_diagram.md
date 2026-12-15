@@ -19,4 +19,32 @@ flowchart LR
     Backend --> escenario_ws_caido
     escenario_ws_caido_OfflineNeverDropped["Invariante: OfflineNeverDropped"]
     escenario_ws_caido --> escenario_ws_caido_OfflineNeverDropped
+    escenario_token_expirado_rafaga["Expiracion de JWT bajo rafaga concurrente (tla_plus)"]
+    Backend --> escenario_token_expirado_rafaga
+    escenario_token_expirado_rafaga_AtMostOneGetPerMutation["Invariante: AtMostOneGetPerMutation"]
+    escenario_token_expirado_rafaga --> escenario_token_expirado_rafaga_AtMostOneGetPerMutation
+    escenario_edicion_concurrente_409["Edicion y borrado concurrente entre 2 tecnicos y supervisor (tla_plus)"]
+    Backend --> escenario_edicion_concurrente_409
+    escenario_edicion_concurrente_409_OfflineNeverDropped["Invariante: OfflineNeverDropped"]
+    escenario_edicion_concurrente_409 --> escenario_edicion_concurrente_409_OfflineNeverDropped
+    escenario_reconexion_ws["Reconexion WS y cambio de punto sin suscripciones residuales (alloy+tla_plus)"]
+    Backend --> escenario_reconexion_ws
+    escenario_reconexion_ws_NoUnprotectedMountedScreen["Invariante: NoUnprotectedMountedScreen"]
+    escenario_reconexion_ws --> escenario_reconexion_ws_NoUnprotectedMountedScreen
+    escenario_reconexion_ws_AtMostOneGetPerMutation["Invariante: AtMostOneGetPerMutation"]
+    escenario_reconexion_ws --> escenario_reconexion_ws_AtMostOneGetPerMutation
+    escenario_cierre_jornada["Cierre masivo de jornada con 18 puntos (alloy+tla_plus)"]
+    Backend --> escenario_cierre_jornada
+    escenario_cierre_jornada_NoDuplicateBroadcast["Invariante: NoDuplicateBroadcast"]
+    escenario_cierre_jornada --> escenario_cierre_jornada_NoDuplicateBroadcast
+    escenario_cierre_jornada_AtMostOneGetPerMutation["Invariante: AtMostOneGetPerMutation"]
+    escenario_cierre_jornada --> escenario_cierre_jornada_AtMostOneGetPerMutation
+    escenario_aislamiento_permisos["Aislamiento de permisos Tecnico vs Admin (alloy)"]
+    Backend --> escenario_aislamiento_permisos
+    escenario_aislamiento_permisos_NoDuplicateBroadcast["Invariante: NoDuplicateBroadcast"]
+    escenario_aislamiento_permisos --> escenario_aislamiento_permisos_NoDuplicateBroadcast
+    escenario_soft_delete_integridad["Integridad referencial de soft-delete (alloy)"]
+    Backend --> escenario_soft_delete_integridad
+    escenario_soft_delete_integridad_NoDuplicateBroadcast["Invariante: NoDuplicateBroadcast"]
+    escenario_soft_delete_integridad --> escenario_soft_delete_integridad_NoDuplicateBroadcast
 ```
