@@ -2,7 +2,7 @@ import os
 import sys
 import shutil
 
-BASE_GESTOR = "/home/sheimo/llmGestor"
+BASE_GESTOR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 def bootstrap(project_name, source_path=None):
     project_dir = os.path.join(BASE_GESTOR, project_name)
@@ -14,6 +14,7 @@ def bootstrap(project_name, source_path=None):
         "project_functions",
         "project_logs",
         "skills",
+        "specs",
         "scripts",
         "validators",
         "testers"
@@ -41,7 +42,11 @@ python3 ~/llmGestor/{project_name}/scripts/scope_resolver.py <ruta_archivo> "<in
 ## 3. Cierre y Trazabilidad (Definition of Done)
 1. Validar exclusivamente con gatekeeper (cero ruido de tsc global):
 ```bash
-python3 ~/llmGestor/core/universal_gatekeeper.py <ruta_archivo>
+python3 ~/llmGestor/core/universal_gatekeeper.py <ruta_archivo> --fix
+```
+2. Para flujos de servicios/concurrencia, generar `<proyecto>/scripts/extract_flow.py` conforme a `~/llmGestor/tools/formal/ir_schema.json` y validar con:
+```bash
+python3 ~/llmGestor/tools/formal/scenarios.py {project_name} --run --diagram
 ```
 2. Al finalizar con 0 errores:
 ```bash

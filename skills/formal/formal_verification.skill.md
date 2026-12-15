@@ -1,20 +1,28 @@
-# Skill: Verificación Formal Previa (Alloy y TLA+)
+# Skill: Protocolo Universal de Análisis Formal (Alloy y TLA+)
 
 ## 1. Triggers de Carga
-- **Archivos**: `*.als, *.tla, *.cfg, scenarios.json, viewsets.py, signals.py, mixinWS.py, websocket.ts, *Inicial.tsx, *Inicial.web.tsx`
-- **Intención**: `concurrencia, websocket, ws, broadcast, ráfaga, race, lock, 409, topologia, permiso, alloy, tla`
+- **Archivos**: `*.als, *.tla, *.cfg, scenarios.json, flow_model.json, viewsets.py, signals.py, mixinWS.py, websocket.ts, *Inicial.tsx, *Inicial.web.tsx`
+- **Intención**: `concurrencia, websocket, ws, broadcast, ráfaga, race, lock, 409, topologia, permiso, alloy, tla, flujo, servicios`
 
-## 2. El Patrón Dorado (Golden Path)
-1. **Seleccionar herramienta antes de diseñar o editar**:
-   - Ejecutar `python3 ~/llmGestor/tools/formal/selector.py "<intencion>"`.
-   - **Alloy (`.als`)**: relaciones, permisos, topología Emisor–Cliente–Vista, prevención de duplicados `N+1`.
-   - **TLA+ (`.tla`)**: concurrencia en el tiempo, ráfagas WS, `isFocused`, refresh de tokens, locks `409` y fallback offline.
-2. **Prove the floor**:
-   - Si `selector.py` o `scenarios.py --run` reportan `FLOOR_MISSING` (por falta de `java >= 17` o `.jar`), reportar el límite exacto sin simular resultados.
-3. **Playbook (`ply`)**:
-   - Validar escenarios en `<proyecto>/specs/scenarios.json` con:
-     `python3 ~/llmGestor/tools/formal/scenarios.py <proyecto> --run --diagram`
-   - Pasar a código `.py` / `.tsx` únicamente cuando las invariantes den `PASS`.
+## 2. Protocolo Universal por Proyecto (Discover -> Adapt -> Verify -> Close)
+1. **DESCUBRIR (Solo Lectura, Cero *Overfitting*)**:
+   - Identifica mediante AST y búsqueda estructural los 4 mecanismos del proyecto actual:
+     - (a) Emisores de eventos/mensajes y su alcance (`global` vs `scoped`).
+     - (b) Runtimes de cliente y retención de vistas ocultas (`keeps_tabs_mounted`).
+     - (c) Suscriptores en UI y sus guardas de foco/estado (`has_focus_guard`).
+     - (d) Mutaciones en UI, respaldos offline (`has_offline_fallback`) y control optimista.
+   - Prohibido basar el descubrimiento en nombres concretos de funciones o listas cerradas de clases.
+2. **ADAPTAR**:
+   - Si no existe `<proyecto>/scripts/extract_flow.py`, créalo cubriendo el 100% del proyecto para emitir `<proyecto>/specs/flow_model.json` conforme a `~/llmGestor/tools/formal/ir_schema.json`.
+3. **VERIFICAR ANTES DE CODIFICAR**:
+   - Ejecuta `python3 ~/llmGestor/tools/formal/selector.py "<intencion>"`.
+   - Ejecuta `python3 ~/llmGestor/tools/formal/scenarios.py <proyecto> --run --diagram`.
+   - **Alloy (`.als`)**: valida invariantes estructurales/topológicas (`NoDuplicateBroadcast`, `NoUnprotectedMountedScreen`).
+   - **TLA+ (`.tla`)**: valida invariantes temporales/concurrencia (`AtMostOneGetPerMutation`, `OfflineNeverDropped`).
+   - Si falta Java o `.jar`, detente y reporta el límite exacto (**Prove the floor**).
+4. **CERRAR CON EVIDENCIA**:
+   - Prohibido editar, omitir o eliminar tests.
+   - Valida con `python3 ~/llmGestor/core/universal_gatekeeper.py <archivo> --fix` y mide antes/después con `~/llmGestor/bench/bench.py`.
 
 ## 3. Anti-Patrones Prohibidos
 - ❌ **PROHIBIDO** inventar resultados de Alloy o TLA+ si Java o los `.jar` no están presentes (`prove the floor`).

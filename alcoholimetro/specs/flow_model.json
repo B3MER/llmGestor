@@ -784,5 +784,11 @@
       ]
     }
   ],
-  "offline_mutations": []
+  "offline_mutations": [
+    {
+      "view": "jornadas/puntoIncidencias/IncidenciasInicial.tsx",
+      "handler": "handleSuccessSave",
+      "has_offline_fallback": false
+    }
+  ]
 }

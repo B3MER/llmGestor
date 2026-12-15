@@ -208,6 +208,7 @@ def extract_frontend_views(frontend_root):
                     "listeners": listeners,
                 })
 
+            seen_handlers = set()
             for m in re.finditer(r"useMutation\(\s*\{", src):
                 mut_block = extract_balanced_block(src, m.end() - 1)
                 if "invalidateQueries" not in mut_block and "onSuccess" in mut_block:
@@ -215,6 +216,7 @@ def extract_frontend_views(frontend_root):
                     if on_succ:
                         ref = on_succ.group(1).strip()
                         if ref.isidentifier():
+                            seen_handlers.add(ref)
                             fn_m = re.search(rf"const\s+{re.escape(ref)}\s*=\s*\([^)]*\)\s*=>\s*\{{", src)
                             if fn_m:
                                 fn_body = extract_balanced_block(src, fn_m.end() - 1)
@@ -223,6 +225,21 @@ def extract_frontend_views(frontend_root):
                                     "handler": ref,
                                     "has_offline_fallback": "readyState !== 1" in fn_body,
                                 })
+
+            for jsx_m in re.finditer(r"onSuccess=\{\s*(\w+)\s*\}", src):
+                ref = jsx_m.group(1).strip()
+                if ref in seen_handlers:
+                    continue
+                seen_handlers.add(ref)
+                fn_m = re.search(rf"const\s+{re.escape(ref)}\s*=\s*\([^)]*\)\s*=>\s*\{{", src)
+                if fn_m:
+                    fn_body = extract_balanced_block(src, fn_m.end() - 1)
+                    if "invalidateQueries" in fn_body and "readyState !== 1" not in fn_body:
+                        offline_mutations.append({
+                            "view": rel_view,
+                            "handler": ref,
+                            "has_offline_fallback": False,
+                        })
 
     return views, offline_mutations
 

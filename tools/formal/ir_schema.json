@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "description": "Intermediate Representation universal para verificacion formal (Alloy + TLA+) independiente de lenguaje o framework.",
+  "required_root_keys": ["project", "mutations", "views", "offline_mutations"],
+  "mutation_required_keys": ["name", "emits_global", "emits_scoped", "emitted_resources"],
+  "view_required_keys": ["name", "keeps_tabs_mounted", "has_focus_guard", "listeners"],
+  "offline_mutation_required_keys": ["view", "handler", "has_offline_fallback"]
+}

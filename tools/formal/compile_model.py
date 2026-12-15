@@ -185,6 +185,31 @@ def compile_tla(model, specs_dir):
     return max_fanout, all_offline_ok == "TRUE", fanout_details
 
 
+def validate_ir(model):
+    schema_path = os.path.join(GESTOR_ROOT, "tools", "formal", "ir_schema.json")
+    if not os.path.exists(schema_path):
+        return []
+    with open(schema_path, "r", encoding="utf-8") as f:
+        schema = json.load(f)
+    errors = []
+    for k in schema.get("required_root_keys", []):
+        if k not in model:
+            errors.append(f"Falta clave raiz '{k}'")
+    for idx, m in enumerate(model.get("mutations", [])):
+        for k in schema.get("mutation_required_keys", []):
+            if k not in m:
+                errors.append(f"mutations[{idx}] falta '{k}'")
+    for idx, v in enumerate(model.get("views", [])):
+        for k in schema.get("view_required_keys", []):
+            if k not in v:
+                errors.append(f"views[{idx}] falta '{k}'")
+    for idx, o in enumerate(model.get("offline_mutations", [])):
+        for k in schema.get("offline_mutation_required_keys", []):
+            if k not in o:
+                errors.append(f"offline_mutations[{idx}] falta '{k}'")
+    return errors
+
+
 def compile_project(project):
     specs_dir = os.path.join(GESTOR_ROOT, project, "specs")
     model_path = os.path.join(specs_dir, "flow_model.json")
@@ -194,6 +219,11 @@ def compile_project(project):
 
     with open(model_path, "r", encoding="utf-8") as f:
         model = json.load(f)
+
+    ir_errors = validate_ir(model)
+    if ir_errors:
+        print(json.dumps({"status": "ERROR", "message": "IR invalido", "errors": ir_errors}, ensure_ascii=False))
+        sys.exit(1)
 
     out_als = os.path.join(specs_dir, "topology.als")
     compile_alloy(model, out_als)
