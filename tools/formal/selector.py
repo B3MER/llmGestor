@@ -9,7 +9,7 @@ DEPS_PATH = os.path.join(GESTOR_ROOT, "dependencies.json")
 ALLOY_KEYWORDS = {
     "permiso", "permisos", "rol", "roles", "topologia", "canal", "canales",
     "broadcast", "relacion", "relaciones", "contrato", "estructura", "duplicado",
-    "casa", "caja", "repartidor",
+    "suscripcion", "vista", "cliente", "emisor",
 }
 TLA_KEYWORDS = {
     "concurrencia", "concurrente", "race", "ws", "websocket", "rafaga", "token",

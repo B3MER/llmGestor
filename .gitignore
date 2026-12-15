@@ -11,3 +11,5 @@ bench/runs/
 *.swp
 *.tmp
 tools/formal/jars/*.jar
+**/states/
+*_TTrace_*.tla

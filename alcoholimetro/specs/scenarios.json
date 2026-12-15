@@ -9,7 +9,7 @@
       "alloy_spec": "topology.als",
       "tla_spec": "concurrency.tla",
       "tla_cfg": "concurrency.cfg",
-      "invariants": ["NoDuplicateBroadcast", "NoUnprotectedHiddenBox", "AtMostOneGetPerMutation"]
+      "invariants": ["NoDuplicateBroadcast", "NoUnprotectedMountedScreen", "AtMostOneGetPerMutation"]
     },
     {
       "id": "escenario_otro_punto",

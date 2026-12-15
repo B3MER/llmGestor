@@ -15,12 +15,12 @@ from selector import select_tools
 
 def render_mermaid(project, scenarios_data):
     lines = [f"# Diagrama de Escenarios Formales: {project}\n", "```mermaid", "flowchart LR"]
-    lines.append('    Rep["Repartidor (Backend / Signals / WS)"]')
+    lines.append('    Backend["Backend (ViewSets / Signals / WS)"]')
     for sc in scenarios_data.get("scenarios", []):
         sid = sc["id"]
         tools = "+".join(sc.get("tools", []))
         lines.append(f'    {sid}["{sc["name"]} ({tools})"]')
-        lines.append(f"    Rep --> {sid}")
+        lines.append(f"    Backend --> {sid}")
         for inv in sc.get("invariants", []):
             iid = f"{sid}_{inv}".replace("-", "_")
             lines.append(f'    {iid}["Invariante: {inv}"]')

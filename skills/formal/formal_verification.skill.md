@@ -7,7 +7,7 @@
 ## 2. El Patrón Dorado (Golden Path)
 1. **Seleccionar herramienta antes de diseñar o editar**:
    - Ejecutar `python3 ~/llmGestor/tools/formal/selector.py "<intencion>"`.
-   - **Alloy (`.als`)**: relaciones, permisos, topología Casa–Caja–Repartidor, prevención de duplicados `N+1`.
+   - **Alloy (`.als`)**: relaciones, permisos, topología Emisor–Cliente–Vista, prevención de duplicados `N+1`.
    - **TLA+ (`.tla`)**: concurrencia en el tiempo, ráfagas WS, `isFocused`, refresh de tokens, locks `409` y fallback offline.
 2. **Prove the floor**:
    - Si `selector.py` o `scenarios.py --run` reportan `FLOOR_MISSING` (por falta de `java >= 17` o `.jar`), reportar el límite exacto sin simular resultados.

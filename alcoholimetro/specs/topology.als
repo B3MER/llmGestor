@@ -1,44 +1,44 @@
 module alcoholimetro_topology
 
-abstract sig Canal {}
-one sig GlobalBroadcast extends Canal {}
-sig ComisionCanal extends Canal {}
+abstract sig Channel {}
+one sig GlobalBroadcast extends Channel {}
+sig CommissionChannel extends Channel {}
 
-abstract sig Casa {
-    subscribed: set Canal,
-    keepsMounted: one Bool
+abstract sig ClientRuntime {
+    subscribed: set Channel,
+    keepsTabsMounted: one Bool
 }
-one sig CasaMovil, CasaWeb extends Casa {}
+one sig MobileClient, WebClient extends ClientRuntime {}
 
 abstract sig Bool {}
 one sig True, False extends Bool {}
 
-sig Caja {
-    casa: one Casa,
-    listens: set Canal,
+sig ScreenView {
+    runtime: one ClientRuntime,
+    listens: set Channel,
     hasFocusGuard: one Bool
 }
 
-one sig Repartidor {
-    emitsOnGlobal: set Event,
-    emitsOnComision: set Event
+one sig EventEmitter {
+    emitsOnGlobal: set DomainEvent,
+    emitsOnCommission: set DomainEvent
 }
 
-sig Event {}
+sig DomainEvent {}
 
 pred NoDuplicateBroadcast {
-    all e: Event |
-        not (e in Repartidor.emitsOnGlobal and e in Repartidor.emitsOnComision and
-             some c: Casa | GlobalBroadcast in c.subscribed and some cc: ComisionCanal | cc in c.subscribed)
+    all e: DomainEvent |
+        not (e in EventEmitter.emitsOnGlobal and e in EventEmitter.emitsOnCommission and
+             some c: ClientRuntime | GlobalBroadcast in c.subscribed and some cc: CommissionChannel | cc in c.subscribed)
 }
 
-pred NoUnprotectedHiddenBox {
-    all b: Caja |
-        b.casa.keepsMounted = True implies b.hasFocusGuard = True
+pred NoUnprotectedMountedScreen {
+    all s: ScreenView |
+        s.runtime.keepsTabsMounted = True implies s.hasFocusGuard = True
 }
 
 assert TopologySafe {
-    NoDuplicateBroadcast and NoUnprotectedHiddenBox
+    NoDuplicateBroadcast and NoUnprotectedMountedScreen
 }
 
 check TopologySafe for 4

@@ -20,7 +20,7 @@ def run_tla(spec_path, cfg_path=None):
         missing = [x for x, ok in [("java", bool(java_bin)), (TLA_JAR, os.path.exists(TLA_JAR))] if not ok]
         return {"status": "FLOOR_MISSING", "tool": "tla_plus", "spec": spec_path, "missing": missing}
 
-    cmd = [java_bin, "-XX:+UseParallelGC", "-cp", TLA_JAR, "tlc2.TLC", "-workers", "auto"]
+    cmd = [java_bin, "-XX:+UseParallelGC", "-cp", TLA_JAR, "tlc2.TLC", "-deadlock", "-cleanup", "-workers", "auto"]
     if cfg_path:
         cmd.extend(["-config", os.path.abspath(cfg_path)])
     cmd.append(abs_spec)
@@ -31,7 +31,7 @@ def run_tla(spec_path, cfg_path=None):
     if res.returncode == 0 and "No error has been found" in out:
         return {"status": "PASS", "tool": "tla_plus", "spec": spec_path, "duration_ms": dt}
 
-    lines = [l.strip() for l in out.splitlines() if l.strip()][:10]
+    lines = [l.strip() for l in out.splitlines() if l.strip()][-15:]
     status = "COUNTEREXAMPLE" if "Invariant" in out and "violated" in out else "FAIL"
     return {"status": status, "tool": "tla_plus", "spec": spec_path, "summary": lines, "duration_ms": dt}
 
