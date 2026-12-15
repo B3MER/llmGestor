@@ -23,7 +23,11 @@ def run_alloy(spec_path):
     res = subprocess.run([java_bin, "-jar", ALLOY_JAR, "exec", "-o", "-", abs_spec], capture_output=True, text=True)
     dt = int((time.perf_counter() - t0) * 1000)
     out = (res.stdout or "") + "\n" + (res.stderr or "")
-    has_cex = "counterexample" in out.lower() or "sat" in out.lower() and "unsat" not in out.lower()
+    has_cex = (
+        "counterexample" in out.lower()
+        or "solution index" in out.lower()
+        or ("sat" in out.lower() and "unsat" not in out.lower())
+    )
     if res.returncode != 0 or has_cex:
         lines = [l.strip() for l in out.splitlines() if l.strip()][:8]
         return {"status": "COUNTEREXAMPLE" if has_cex else "FAIL", "tool": "alloy", "spec": spec_path, "summary": lines, "duration_ms": dt}
