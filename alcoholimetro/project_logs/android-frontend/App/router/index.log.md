@@ -1,0 +1,19 @@
+# Registro de Modificaciones: index.tsx
+
+### [2026-12-10 10:00] — Congelado de pestañas inactivas
+- **Zonas afectadas**: MiMenuInferior screenOptions
+- **Cambio realizado**: Agrega freezeOnBlur: true en Tab.Navigator
+- **Motivo**: Evitar re-renders en segundo plano de pestañas inactivas durante transiciones
+- **Estado**: Completado
+
+### [2026-12-10 13:15] — Verificacion remota de actualizacion APK
+- **Zonas afectadas**: Router
+- **Cambio realizado**: Compara app_version contra app.json y si cambia resuelve app_mantenimiento_url con resolverUrlMedia para ofrecer descarga con Linking.openURL
+- **Motivo**: Permitir actualizaciones remotas desde servidor propio sin Play Store ni EAS
+- **Estado**: Completado
+
+### [2026-12-11 09:01] — Unificacion DRY del Router con tabConfig
+- **Zonas afectadas**: Router y MiMenuInferior
+- **Cambio realizado**: Elimina index.web.tsx y AppHeader.tsx, inyecta Header y delega rutas/posicion/centro a tabConfig por plataforma
+- **Motivo**: Cumplir DRY y KISS en navegacion movil/web
+- **Estado**: Completado

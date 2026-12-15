@@ -1,0 +1,19 @@
+{
+  "project": "alcoholimetro",
+  "roots": [
+    "/home/sheimo/Desktop/csa"
+  ],
+  "description": "Sistema de Control y Supervision de Alcoholimetria (CSA)",
+  "subprojects": {
+    "frontend": {
+      "path": "android-frontend",
+      "type": "react-native",
+      "language": "typescript"
+    },
+    "backend": {
+      "path": "backend",
+      "type": "django",
+      "language": "python"
+    }
+  }
+}

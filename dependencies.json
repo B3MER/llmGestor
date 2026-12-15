@@ -1,0 +1,29 @@
+{
+  "name": "llmgestor",
+  "version": "2.0.0",
+  "system": {
+    "git": ">=2.30",
+    "python": ">=3.11",
+    "node": ">=20.0"
+  },
+  "languages": {
+    "python": {
+      "extensions": [".py"],
+      "organizer": "tools/python/organizador_de_codigo.py",
+      "metrics": "tools/python/ast_metrics.py",
+      "syntax_cmd": ["python3", "-m", "py_compile"],
+      "format_cmd_optional": ["ruff", "format"],
+      "lint_cmd_optional": ["ruff", "check"],
+      "test_cmd": ["pytest"]
+    },
+    "typescript": {
+      "extensions": [".ts", ".tsx", ".js", ".jsx"],
+      "organizer": "tools/typescript/organizador_de_codigo.mjs",
+      "metrics": "tools/typescript/ast_metrics.mjs",
+      "format_cmd": ["prettier", "--write"],
+      "typecheck_cmd": ["tsc", "--noEmit"],
+      "lint_cmd_optional": ["eslint"],
+      "test_cmd": ["npx", "jest"]
+    }
+  }
+}

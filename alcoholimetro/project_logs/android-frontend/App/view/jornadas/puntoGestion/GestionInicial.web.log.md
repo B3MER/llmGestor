@@ -1,0 +1,61 @@
+# Registro de Modificaciones: GestionInicial.web.tsx
+
+### [2026-12-11 13:35] — Vista PC de Estado de Fuerza (solo lectura)
+- **Zonas afectadas**: GestionInicial.web.tsx
+- **Cambio realizado**: Implementado Title, 6 InfoCard, filtros Jornada/Punto/Grupo, tarjetas AlcoholimetroPersonal/ApoyoCard sin edición/borrado, Pagination 25/50/100 y WS estable
+- **Motivo**: Cumplir estructura PC de Estado de Fuerza
+- **Estado**: OK
+
+### [2026-12-11 13:46] — Formato homologado en select de puntos
+- **Zonas afectadas**: opcionesComision
+- **Cambio realizado**: Cambiado formato a {servicio} - {clave}
+- **Motivo**: Homologar selects de punto con variable - clave
+- **Estado**: OK
+
+### [2026-12-11 13:59] — Usar formatearOpcionComision en select Punto/Comisión
+- **Zonas afectadas**: opcionesComision
+- **Cambio realizado**: Conectado formatearOpcionComision con turno Diurno/Nocturno
+- **Motivo**: Homologar formato de puntos en Estado de Fuerza PC
+- **Estado**: OK
+
+### [2026-12-14 10:21] — InfoCards desde jornada-resumen
+- **Zonas afectadas**: InfoCard y WS
+- **Cambio realizado**: Conectados InfoCards a resumen_fuerza e invalidación WS
+- **Motivo**: Mantener KPIs independientes de filtro Grupo
+- **Estado**: OK
+
+### [2026-12-14 10:59] — Enviar page_size: 200 en Estado de Fuerza
+- **Zonas afectadas**: useQuery jornada-personal y jornada-personal-apoyo
+- **Cambio realizado**: Agregado page_size: 200 a ambas consultas
+- **Motivo**: Evitar corte de PaginacionMediana (25) frente a los InfoCard
+- **Estado**: OK
+
+### [2026-12-14 11:10] — Quitar page_size redundante
+- **Zonas afectadas**: useQuery jornada-personal y jornada-personal-apoyo
+- **Cambio realizado**: Eliminado page_size: 100 explícito al usar el default de PaginacionGrande
+- **Motivo**: Evitar parámetro redundante en consultas
+- **Estado**: OK
+
+### [2026-12-14 11:24] — Enviar unicos=true cuando comisionFiltro es TODOS
+- **Zonas afectadas**: useQuery jornada-personal y jornada-personal-apoyo
+- **Cambio realizado**: Agregado params.unicos = true cuando comisionIdFiltro es null
+- **Motivo**: Mostrar personal único en Estado de Fuerza global
+- **Estado**: OK
+
+### [2026-12-14 11:35] — Pasar puntoLabel a ApoyoCard y AlcoholimetroPersonal
+- **Zonas afectadas**: comisionLabelMap y listado
+- **Cambio realizado**: Mapeado comision id con formatearOpcionComision y pasado como puntoLabel
+- **Motivo**: Mostrar punto - clave (turno) en cada tarjeta de Estado de Fuerza
+- **Estado**: OK
+
+### [2026-12-14 14:58] — Esperar jornadaIdActual en jornada-resumen
+- **Zonas afectadas**: useQuery jornada-resumen
+- **Cambio realizado**: Agregado !cargandoJornadas && jornadaIdActual !== null en enabled
+- **Motivo**: Evitar petición jornada-resumen sin ?jornada= en técnicos
+- **Estado**: OK
+
+### [2026-12-15 09:14] — Inline de variables y funciones de un solo uso (A.2)
+- **Zonas afectadas**: Componente/utilidad
+- **Cambio realizado**: Se eliminaron variables, wrappers y constantes de un solo uso pasandolas inline
+- **Motivo**: Simplificacion sin afectar memoizacion ni logica de negocio
+- **Estado**: OK

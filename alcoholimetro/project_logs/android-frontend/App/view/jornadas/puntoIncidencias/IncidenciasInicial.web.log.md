@@ -1,0 +1,37 @@
+# Registro de Modificaciones: IncidenciasInicial.web.tsx
+
+### [2026-12-11 13:54] — Vista PC de Incidencias (módulo 3.3 solo lectura)
+- **Zonas afectadas**: IncidenciasInicial.web.tsx
+- **Cambio realizado**: Implementado Title, InfoCard, filtros Jornada/Punto/Resultado/Buscar, tarjetas IncidenciaCard solo lectura, Pagination servidor y WS estable
+- **Motivo**: Crear interfaz web solo lectura para módulo 3.3 Incidencias
+- **Estado**: OK
+
+### [2026-12-11 13:59] — Formato de punto con turno y Sheet IncidenciasInfo
+- **Zonas afectadas**: opcionesComision, IncidenciaCard, IncidenciasInfo
+- **Cambio realizado**: Conectado formatearOpcionComision y apertura de IncidenciasInfo al seleccionar tarjeta
+- **Motivo**: Homologar select de punto y habilitar vista de detalle en Incidencias PC
+- **Estado**: OK
+
+### [2026-12-14 10:21] — InfoCards desde jornada-resumen
+- **Zonas afectadas**: InfoCard y WS
+- **Cambio realizado**: Conectados InfoCards a resumen_consolidado (pruebas/negativas/positivos) e invalidación WS
+- **Motivo**: Mantener KPIs independientes de Resultado y Buscar
+- **Estado**: OK
+
+### [2026-12-14 10:28] — InfoCards desde aplicaciones/no_infractores/infractores
+- **Zonas afectadas**: InfoCards
+- **Cambio realizado**: Conectados KPIs a aplicaciones, no_infractores e infractores
+- **Motivo**: Usar campos canónicos de resumen_consolidado
+- **Estado**: OK
+
+### [2026-12-14 14:58] — Esperar jornadaIdActual en jornada-resumen
+- **Zonas afectadas**: useQuery jornada-resumen
+- **Cambio realizado**: Agregado !cargandoJornadas && jornadaIdActual !== null en enabled
+- **Motivo**: Evitar petición jornada-resumen sin ?jornada= en técnicos
+- **Estado**: OK
+
+### [2026-12-15 09:14] — Inline de variables y funciones de un solo uso (A.2)
+- **Zonas afectadas**: Componente/utilidad
+- **Cambio realizado**: Se eliminaron variables, wrappers y constantes de un solo uso pasandolas inline
+- **Motivo**: Simplificacion sin afectar memoizacion ni logica de negocio
+- **Estado**: OK

@@ -1,0 +1,31 @@
+# Registro de Modificaciones: mixinWS.py
+
+### [2026-12-04 10:32] — Eventos WS editing_start y editing_stop
+- **Zonas afectadas**: WSConsumer
+- **Cambio realizado**: Manejar editing:start/stop en receive y limpiar locks en disconnect
+- **Motivo**: Permitir aviso de tarjeta en edicion sin trabar registros
+- **Estado**: ok
+
+### [2026-12-04 11:24] — Snapshot y TTL de presencia editing en WS
+- **Zonas afectadas**: WSConsumer, ACTIVE_EDITING
+- **Cambio realizado**: Guardar edits activos con TTL 300s y enviar snapshot en connect y subscribe
+- **Motivo**: Permitir que nuevas sesiones o reconexiones vean tarjetas en edicion activas
+- **Estado**: ok
+
+### [2026-12-04 12:20] — Homologar WS a resource, event, data y reducir duplicacion
+- **Zonas afectadas**: emitir_ws, WSConsumer, with_ws
+- **Cambio realizado**: Estandarizar canal_id, recurso_id y sobre {resource, event, data}; extraer helpers _to_int, _build_ws_payload, _send_group_sync, _clear_editing_entry, _update_subscriptions, _wrap_mutation
+- **Motivo**: Eliminar parsing fragil y reducir codigo duplicado
+- **Estado**: ok
+
+### [2026-12-04 12:23] — Eliminar concatenacion : en WS
+- **Zonas afectadas**: emitir_ws, emitir_ws_global, with_ws
+- **Cambio realizado**: Enviar siempre {resource, event, data} directo sin split ni strings con :
+- **Motivo**: Contrato WS limpio por llaves
+- **Estado**: ok
+
+### [2026-12-04 12:31] — Eliminar fallback payload.get(message)
+- **Zonas afectadas**: WSConsumer.receive
+- **Cambio realizado**: Leer event y data directos validando isinstance(data, dict)
+- **Motivo**: Cumplir regla Zero Fallbacks
+- **Estado**: ok

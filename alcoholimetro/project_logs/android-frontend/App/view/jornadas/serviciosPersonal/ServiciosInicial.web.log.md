@@ -1,0 +1,85 @@
+# Registro de Modificaciones: ServiciosInicial.web.tsx
+
+### [2026-12-11 10:31] — Modulo 3.1 web en formato tabla y panel
+- **Zonas afectadas**: ServiciosInicialWeb
+- **Cambio realizado**: Implementa vista de escritorio para 3.1 con InfoCard, Pills, buscador, tabla de servicios con guard de presencia y reutilizacion de formularios/detalle sobre Sheet.web
+- **Motivo**: Habilitar CRUD 3.1 en PC
+- **Estado**: Completado
+
+### [2026-12-11 11:43] — Estructura web 3.1 con Title, filtros en Card y Pagination
+- **Zonas afectadas**: ServiciosInicialWeb
+- **Cambio realizado**: Usa Title, JornadaInfoHeader nativo, Card de filtros con SelectInput de jornada y turno, TextInput de busqueda, boton Nuevo servicio, AlcoholimetroServicioCard y Pagination
+- **Motivo**: Alinear interfaz 3.1 web al flujo solicitado
+- **Estado**: Completado
+
+### [2026-12-11 11:50] — Ajuste InfoCard y filtros PC
+- **Zonas afectadas**: KPIs y barra de filtros
+- **Cambio realizado**: Restaurada fila horizontal de 4 InfoCard y alineados Jornada, Turno, Buscar y Nuevo servicio a h-[38px]
+- **Motivo**: Homologar diseño PC de 3.1 Servicios y Personal
+- **Estado**: OK
+
+### [2026-12-11 11:59] — Responsive filtros y sin texto Activa
+- **Zonas afectadas**: opcionesJornada y Card filtros
+- **Cambio realizado**: Quitado texto (Activa) y ajustado wrap responsive en filtros PC
+- **Motivo**: Evitar desbordamiento horizontal en pantallas angostas
+- **Estado**: OK
+
+### [2026-12-11 12:11] — Filtros en una sola fila con TextInput y Button
+- **Zonas afectadas**: Card de filtros
+- **Cambio realizado**: Usado TextInput de components y Button en la misma fila flex-row items-end
+- **Motivo**: Alineación horizontal en PC sin saltos de línea
+- **Estado**: OK
+
+### [2026-12-11 12:31] — Alineación estable con error o limit en filtros
+- **Zonas afectadas**: Card de filtros
+- **Cambio realizado**: Cambiado items-end por items-start y mt-6 en Button
+- **Motivo**: Evitar que error o maxLength desalineen los campos en la fila
+- **Estado**: OK
+
+### [2026-12-11 12:46] — Paginación dinámica 25/50/100
+- **Zonas afectadas**: Estado pageSize y Pagination
+- **Cambio realizado**: Reemplazado PAGE_SIZE fijo por estado pageSize (25 default) conectado a Pagination
+- **Motivo**: Permitir cambiar cantidad de registros mostrados en PC
+- **Estado**: OK
+
+### [2026-12-11 13:02] — Filtros y paginación conectados al backend
+- **Zonas afectadas**: Filtros Card, useQuery jornada-comision y Pagination
+- **Cambio realizado**: Quitado Buscar; agregados Turno (servicio_tipo), Servicio (servicio_activo), Sector (Comboboxes), Código Postal (debounce 350ms) y paginación servidor con page/page_size/count
+- **Motivo**: Filtrado y paginación real en servidor
+- **Estado**: OK
+
+### [2026-12-11 13:13] — WS estable con diff subscribe/unsubscribe y filtros en 2 filas
+- **Zonas afectadas**: Conexión WS y Card de filtros
+- **Cambio realizado**: Separado connect estable de diff subscribe/unsubscribe al filtrar; filtros en fila 1 responsive y botón Nuevo servicio abajo a la derecha
+- **Motivo**: Evitar reconexiones WS al filtrar y mejorar layout responsive
+- **Estado**: OK
+
+### [2026-12-11 13:17] — Conexión WS fija en 0 y keepPreviousData
+- **Zonas afectadas**: useQuery jornada-comision y connect WS
+- **Cambio realizado**: Conectado WS comision/0/ una sola vez al enfocar y agregado placeholderData: keepPreviousData
+- **Motivo**: Eliminar WSDISCONNECT/WSCONNECT al filtrar o paginar
+- **Estado**: OK
+
+### [2026-12-11 13:46] — Soft delete activo=true en sector
+- **Zonas afectadas**: sectoresCatalogo
+- **Cambio realizado**: Agregado activo: true en catalogosGet adscripcion
+- **Motivo**: Evitar mostrar sectores eliminados en select de filtro
+- **Estado**: OK
+
+### [2026-12-14 10:21] — InfoCards desde jornada-resumen
+- **Zonas afectadas**: InfoCard y WS
+- **Cambio realizado**: Conectados InfoCards a resumen_servicios e invalidación WS
+- **Motivo**: Mantener KPIs independientes de filtros de lista
+- **Estado**: OK
+
+### [2026-12-14 14:58] — Esperar jornadaIdActual en jornada-resumen
+- **Zonas afectadas**: useQuery jornada-resumen
+- **Cambio realizado**: Agregado !cargandoJornadas && jornadaIdActual !== null en enabled
+- **Motivo**: Evitar petición jornada-resumen sin ?jornada= en técnicos
+- **Estado**: OK
+
+### [2026-12-15 09:14] — Inline de variables y funciones de un solo uso (A.2)
+- **Zonas afectadas**: Componente/utilidad
+- **Cambio realizado**: Se eliminaron variables, wrappers y constantes de un solo uso pasandolas inline
+- **Motivo**: Simplificacion sin afectar memoizacion ni logica de negocio
+- **Estado**: OK

@@ -1,0 +1,12 @@
+**/session_state.json
+**/*.lock
+**/__pycache__/
+*.pyc
+*.pyo
+**/node_modules/
+.venv/
+bench/runs/
+**/project_config.local.json
+.DS_Store
+*.swp
+*.tmp

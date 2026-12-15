@@ -1,0 +1,13 @@
+# Registro de Modificaciones: app.json
+
+### [2026-12-11 09:59] — Actualizacion de iconos y favicon a escudo-dorado
+- **Zonas afectadas**: icon, adaptiveIcon, favicon y splash
+- **Cambio realizado**: Apunta icon, adaptiveIcon.foregroundImage, favicon y splash.image a escudo-dorado.png tras eliminar placeholders
+- **Motivo**: Unificar branding con escudo-dorado
+- **Estado**: Completado
+
+### [2026-12-11 10:07] — Iconos apuntando a iconbase.png
+- **Zonas afectadas**: icon, adaptiveIcon, favicon y splash
+- **Cambio realizado**: Apunta icon, adaptiveIcon.foregroundImage, favicon y splash.image a iconbase.png
+- **Motivo**: Usar logo oficial Conduce sin Alcohol sin fondo como iconbase
+- **Estado**: Completado
