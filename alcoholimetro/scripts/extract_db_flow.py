@@ -39,7 +39,7 @@ def discover_api_list_routes():
                 cb = p.callback
                 cls = getattr(cb, "cls", None)
                 actions = getattr(cb, "actions", {})
-                if cls and ("get" in actions or hasattr(cls, "list")):
+                if cls and "get" in actions:
                     seen_urls.add(full)
                     discovered.append((p.name or full, full, cls))
 
@@ -112,7 +112,11 @@ def main():
         code_low, n_low, q_low, _, _, _ = measure_request(client, f"{url}?page_size=1")
         code_high, n_high, q_high, dup_high, ms_high, kb_high = measure_request(client, f"{url}?page_size=25")
         if code_high == 400:
-            code_high, n_high, q_high, dup_high, ms_high, kb_high = measure_request(client, url)
+            from Registros.models import AlcJornada
+            j_num = AlcJornada.objects.filter(activo=True).order_by("-jornada_activa", "-jornada").values_list("jornada", flat=True).first()
+            if j_num is not None:
+                code_low, n_low, q_low, _, _, _ = measure_request(client, f"{url}?jornada={j_num}&page_size=1")
+                code_high, n_high, q_high, dup_high, ms_high, kb_high = measure_request(client, f"{url}?jornada={j_num}&page_size=25")
 
         unbounded = (not has_paginator) and n_high >= 25
         endpoints.append({

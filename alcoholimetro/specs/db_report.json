@@ -1,12 +1,108 @@
 {
   "status": "PASS",
   "project": "alcoholimetro",
-  "total_endpoints": 44,
-  "findings": [],
+  "total_endpoints": 43,
+  "findings": [
+    {
+      "endpoint": "jornada-resumen-list",
+      "url": "/api/v1/registros/jornada-resumen/",
+      "status_code": 200,
+      "growth_class": "INSUFFICIENT_SAMPLE",
+      "n_low": 1,
+      "queries_low": 9,
+      "n_high": 1,
+      "queries_high": 9,
+      "duplicate_queries_high": 2,
+      "unbounded_scan": false,
+      "avg_ms": 128.64,
+      "payload_kb": 0.64
+    }
+  ],
+  "insufficient_samples_count": 13,
+  "insufficient_samples": [
+    {
+      "endpoint": "inventario-list",
+      "url": "/api/v1/registros/inventario/",
+      "n_low": 1,
+      "n_high": 1
+    },
+    {
+      "endpoint": "jornada-list",
+      "url": "/api/v1/registros/jornada/",
+      "n_low": 1,
+      "n_high": 2
+    },
+    {
+      "endpoint": "jornada-resumen-list",
+      "url": "/api/v1/registros/jornada-resumen/",
+      "n_low": 1,
+      "n_high": 1
+    },
+    {
+      "endpoint": "jornada-ontario-list",
+      "url": "/api/v1/registros/jornada-ontario/",
+      "n_low": 1,
+      "n_high": 1
+    },
+    {
+      "endpoint": "jornada-designado-list",
+      "url": "/api/v1/registros/jornada-designado/",
+      "n_low": 1,
+      "n_high": 4
+    },
+    {
+      "endpoint": "system-settings-list",
+      "url": "/api/v1/registros/system-settings/",
+      "n_low": 1,
+      "n_high": 1
+    },
+    {
+      "endpoint": "regimen_propiedad-list",
+      "url": "/api/v1/catalogos/regimen_propiedad/",
+      "n_low": 1,
+      "n_high": 1
+    },
+    {
+      "endpoint": "servicio_clave-list",
+      "url": "/api/v1/catalogos/servicio_clave/",
+      "n_low": 1,
+      "n_high": 4
+    },
+    {
+      "endpoint": "tipo_uso_vehiculo-list",
+      "url": "/api/v1/catalogos/tipo_uso_vehiculo/",
+      "n_low": 1,
+      "n_high": 4
+    },
+    {
+      "endpoint": "sexo-list",
+      "url": "/api/v1/catalogos/sexo/",
+      "n_low": 1,
+      "n_high": 3
+    },
+    {
+      "endpoint": "complexion-list",
+      "url": "/api/v1/catalogos/complexion/",
+      "n_low": 1,
+      "n_high": 4
+    },
+    {
+      "endpoint": "rol_personal-list",
+      "url": "/api/v1/catalogos/rol_personal/",
+      "n_low": 1,
+      "n_high": 3
+    },
+    {
+      "endpoint": "estatus_vehiculo-list",
+      "url": "/api/v1/catalogos/estatus_vehiculo/",
+      "n_low": 1,
+      "n_high": 3
+    }
+  ],
   "tla": {
     "status": "PASS",
     "tool": "tla_plus",
     "spec": "/home/sheimo/llmGestor/alcoholimetro/specs/db_invariants.tla",
-    "duration_ms": 388
+    "duration_ms": 437
   }
 }

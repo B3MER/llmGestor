@@ -5,6 +5,7 @@
   "endpoint_required_keys": [
     "name",
     "url",
+    "status_code",
     "n_low",
     "queries_low",
     "n_high",

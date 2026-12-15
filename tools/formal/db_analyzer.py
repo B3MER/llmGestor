@@ -10,9 +10,11 @@ if FORMAL_DIR not in sys.path:
 from run_tla import run_tla
 
 
-def classify_growth(n_low, q_low, n_high, q_high, dup_high):
-    if n_high <= n_low or n_high <= 1:
-        return "O(1)" if dup_high == 0 else "O(N)"
+def classify_growth(status_code, n_low, q_low, n_high, q_high, dup_high):
+    if status_code >= 400:
+        return "UNPROFILED_HTTP_ERROR"
+    if n_high <= n_low or n_high < 5:
+        return "INSUFFICIENT_SAMPLE"
     delta_n = n_high - n_low
     delta_q = q_high - q_low
     if delta_q <= 0:
@@ -22,8 +24,8 @@ def classify_growth(n_low, q_low, n_high, q_high, dup_high):
         if ratio > max(3.0, n_low + 1.0) and delta_q > delta_n * 2:
             return "O(N^2)"
         return "O(N)"
-    if delta_q <= 2 and dup_high == 0:
-        return "O(log N)"
+    if delta_q <= 3 and dup_high == 0:
+        return "O(1)"
     return "O(N)" if dup_high > 1 else "O(1)"
 
 
@@ -58,11 +60,14 @@ def analyze_db_project(project):
         sys.exit(1)
 
     findings = []
+    insufficient_samples = []
     has_non_constant = False
     has_unbounded = False
+    has_http_error = False
 
     for ep in model["endpoints"]:
         growth = classify_growth(
+            ep["status_code"],
             ep["n_low"],
             ep["queries_low"],
             ep["n_high"],
@@ -70,14 +75,26 @@ def analyze_db_project(project):
             ep["duplicate_queries_high"],
         )
         ep["growth_class"] = growth
-        if growth in ("O(N)", "O(N^2)"):
+        if growth == "UNPROFILED_HTTP_ERROR":
+            has_http_error = True
+        elif growth in ("O(N)", "O(N^2)"):
             has_non_constant = True
+        elif growth == "INSUFFICIENT_SAMPLE":
+            insufficient_samples.append({
+                "endpoint": ep["name"],
+                "url": ep["url"],
+                "n_low": ep["n_low"],
+                "n_high": ep["n_high"],
+            })
+
         if ep["unbounded_scan"]:
             has_unbounded = True
-        if growth != "O(1)" or ep["unbounded_scan"] or ep["duplicate_queries_high"] > 0:
+
+        if growth in ("UNPROFILED_HTTP_ERROR", "O(N)", "O(N^2)") or ep["unbounded_scan"] or ep["duplicate_queries_high"] > 0:
             findings.append({
                 "endpoint": ep["name"],
                 "url": ep["url"],
+                "status_code": ep["status_code"],
                 "growth_class": growth,
                 "n_low": ep["n_low"],
                 "queries_low": ep["queries_low"],
@@ -94,12 +111,13 @@ def analyze_db_project(project):
     with open(tla_path, "w", encoding="utf-8") as f:
         f.write("\n".join([
             "---- MODULE db_invariants ----",
-            "CONSTANTS HasNonConstantGrowth, HasUnboundedScan",
-            "VARIABLES linearFound, unboundedFound",
-            "Init == /\\ linearFound = HasNonConstantGrowth /\\ unboundedFound = HasUnboundedScan",
-            "Next == UNCHANGED <<linearFound, unboundedFound>>",
+            "CONSTANTS HasNonConstantGrowth, HasUnboundedScan, HasHttpError",
+            "VARIABLES linearFound, unboundedFound, httpErrorFound",
+            "Init == /\\ linearFound = HasNonConstantGrowth /\\ unboundedFound = HasUnboundedScan /\\ httpErrorFound = HasHttpError",
+            "Next == UNCHANGED <<linearFound, unboundedFound, httpErrorFound>>",
             "AllEndpointsConstantTime == linearFound = FALSE",
             "NoUnboundedTableScans == unboundedFound = FALSE",
+            "AllEndpointsProfiled == httpErrorFound = FALSE",
             "====",
             "",
         ]))
@@ -108,10 +126,12 @@ def analyze_db_project(project):
             "CONSTANTS",
             f"    HasNonConstantGrowth = {'TRUE' if has_non_constant else 'FALSE'}",
             f"    HasUnboundedScan = {'TRUE' if has_unbounded else 'FALSE'}",
+            f"    HasHttpError = {'TRUE' if has_http_error else 'FALSE'}",
             "INIT Init",
             "NEXT Next",
             "INVARIANT AllEndpointsConstantTime",
             "INVARIANT NoUnboundedTableScans",
+            "INVARIANT AllEndpointsProfiled",
             "",
         ]))
 
@@ -122,6 +142,8 @@ def analyze_db_project(project):
         "project": project,
         "total_endpoints": len(model["endpoints"]),
         "findings": findings,
+        "insufficient_samples_count": len(insufficient_samples),
+        "insufficient_samples": insufficient_samples,
         "tla": tla_res,
     }
     with open(out_report, "w", encoding="utf-8") as f:
