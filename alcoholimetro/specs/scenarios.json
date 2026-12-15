@@ -4,11 +4,11 @@
     {
       "id": "escenario_mismo_punto",
       "name": "2 tecnicos + 1 supervisor movil (Punto 1) + supervisor Web",
-      "description": "Validar topologia sin broadcast duplicado, concurrencia WS, lock 409 y maximo 1 GET resumen por mutacion",
+      "description": "Validar topologia sin broadcast duplicado, concurrencia WS y maximo 1 GET por mutacion",
       "tools": ["alloy", "tla_plus"],
       "alloy_spec": "topology.als",
-      "tla_spec": "concurrency.tla",
-      "tla_cfg": "concurrency.cfg",
+      "tla_spec": "concurrency_fanout.tla",
+      "tla_cfg": "concurrency_fanout.cfg",
       "invariants": ["NoDuplicateBroadcast", "NoUnprotectedMountedScreen", "AtMostOneGetPerMutation"]
     },
     {
@@ -24,8 +24,8 @@
       "name": "Tecnico sin WS crea/edita ticket en campo",
       "description": "Validar fallback offline con readyState !== 1 cuando WS cae",
       "tools": ["tla_plus"],
-      "tla_spec": "concurrency.tla",
-      "tla_cfg": "concurrency.cfg",
+      "tla_spec": "concurrency_offline.tla",
+      "tla_cfg": "concurrency_offline.cfg",
       "invariants": ["OfflineNeverDropped"]
     }
   ]

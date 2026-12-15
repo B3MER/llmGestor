@@ -2,17 +2,340 @@
   "project": "alcoholimetro",
   "mutations": [
     {
+      "name": "adscripcion",
+      "viewset": "AreaAdscripcionViewSet",
+      "model": "AreaAdscripcion",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "adscripcion"
+      ]
+    },
+    {
+      "name": "cargo",
+      "viewset": "CargoEstructuraViewSet",
+      "model": "CargoEstructura",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "cargo"
+      ]
+    },
+    {
+      "name": "color",
+      "viewset": "ColorViewSet",
+      "model": "Color",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "color"
+      ]
+    },
+    {
+      "name": "marca",
+      "viewset": "MarcaViewSet",
+      "model": "Marca",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "marca"
+      ]
+    },
+    {
+      "name": "regimen_propiedad",
+      "viewset": "RegimenPropiedadViewSet",
+      "model": "RegimenPropiedad",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "regimen_propiedad"
+      ]
+    },
+    {
+      "name": "submarca",
+      "viewset": "SubmarcaViewSet",
+      "model": "Submarca",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "submarca"
+      ]
+    },
+    {
+      "name": "tipo_uso_vehiculo",
+      "viewset": "TipoUsoVehiculoViewSet",
+      "model": "TipoUsoVehiculo",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "tipo_uso_vehiculo"
+      ]
+    },
+    {
+      "name": "servicio",
+      "viewset": "ServicioViewSet",
+      "model": "Servicio",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "servicio"
+      ]
+    },
+    {
+      "name": "servicio_clave",
+      "viewset": "ServicioClaveViewSet",
+      "model": "ServicioClave",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "servicio_clave"
+      ]
+    },
+    {
+      "name": "tipo_identificacion",
+      "viewset": "TipoIdentificacionViewSet",
+      "model": "TipoIdentificacion",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "tipo_identificacion"
+      ]
+    },
+    {
+      "name": "tipo_licencia",
+      "viewset": "TipoLicenciaViewSet",
+      "model": "TipoLicencia",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "tipo_licencia"
+      ]
+    },
+    {
+      "name": "juzgado_civico",
+      "viewset": "JuzgadoCivicoViewSet",
+      "model": "JuzgadoCivico",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "juzgado_civico"
+      ]
+    },
+    {
+      "name": "ministerio_publico",
+      "viewset": "MinisterioPublicoViewSet",
+      "model": "MinisterioPublico",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "ministerio_publico"
+      ]
+    },
+    {
+      "name": "deposito_vehicular",
+      "viewset": "DepositoVehicularViewSet",
+      "model": "DepositoVehicular",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "deposito_vehicular"
+      ]
+    },
+    {
+      "name": "nacion",
+      "viewset": "NacionViewSet",
+      "model": "Nacion",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "nacion"
+      ]
+    },
+    {
+      "name": "estado",
+      "viewset": "EstadoViewSet",
+      "model": "Estado",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "estado"
+      ]
+    },
+    {
+      "name": "municipio",
+      "viewset": "MunicipioViewSet",
+      "model": "Municipio",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "municipio"
+      ]
+    },
+    {
+      "name": "colonia",
+      "viewset": "ColoniaViewSet",
+      "model": "Colonia",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "colonia"
+      ]
+    },
+    {
+      "name": "zona",
+      "viewset": "ZonaViewSet",
+      "model": "Zona",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "zona"
+      ]
+    },
+    {
+      "name": "codigo_postal",
+      "viewset": "CodigoPostalViewSet",
+      "model": "CodigoPostal",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "codigo_postal"
+      ]
+    },
+    {
+      "name": "sexo",
+      "viewset": "SexoViewSet",
+      "model": "Sexo",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "sexo"
+      ]
+    },
+    {
+      "name": "complexion",
+      "viewset": "ComplexionViewSet",
+      "model": "Complexion",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "complexion"
+      ]
+    },
+    {
+      "name": "tez",
+      "viewset": "TezViewSet",
+      "model": "Tez",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "tez"
+      ]
+    },
+    {
+      "name": "tipo_parentesco",
+      "viewset": "TipoParentescoViewSet",
+      "model": "TipoParentesco",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "tipo_parentesco"
+      ]
+    },
+    {
+      "name": "rol_personal",
+      "viewset": "RolPersonalViewSet",
+      "model": "RolPersonal",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "rol_personal"
+      ]
+    },
+    {
+      "name": "estatus_vehiculo",
+      "viewset": "EstatusVehiculoViewSet",
+      "model": "EstatusVehiculo",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "estatus_vehiculo"
+      ]
+    },
+    {
+      "name": "permisos",
+      "viewset": "PermisosViewSet",
+      "model": "Permission",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "permisos"
+      ]
+    },
+    {
+      "name": "grupos",
+      "viewset": "GrupoViewSet",
+      "model": null,
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "grupos"
+      ]
+    },
+    {
+      "name": "profile",
+      "viewset": "RegistroViewSet",
+      "model": null,
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "profile"
+      ]
+    },
+    {
+      "name": "inventario",
+      "viewset": "InventarioViewSet",
+      "model": "Inventario",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "inventario"
+      ]
+    },
+    {
+      "name": "personal",
+      "viewset": "PersonalViewSet",
+      "model": "Personal",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "personal"
+      ]
+    },
+    {
+      "name": "unidad",
+      "viewset": "VehiculoViewSet",
+      "model": "Vehiculo",
+      "emits_global": false,
+      "emits_scoped": false,
+      "emitted_resources": [
+        "unidad"
+      ]
+    },
+    {
       "name": "jornada",
       "viewset": "AlcJornadaViewSet",
+      "model": "AlcJornada",
       "emits_global": true,
       "emits_scoped": true,
       "emitted_resources": [
-        "jornada"
+        "jornada",
+        "jornada-comision"
       ]
     },
     {
       "name": "jornada-comision",
       "viewset": "AlcUbicacionComisionViewSet",
+      "model": "AlcUbicacionComision",
       "emits_global": true,
       "emits_scoped": true,
       "emitted_resources": [
@@ -24,8 +347,9 @@
     {
       "name": "jornada-personal",
       "viewset": "AlcJornadaPersonalViewSet",
+      "model": "AlcJornadaPersonal",
       "emits_global": false,
-      "emits_scoped": false,
+      "emits_scoped": true,
       "emitted_resources": [
         "jornada-personal"
       ]
@@ -33,8 +357,9 @@
     {
       "name": "jornada-personal-apoyo",
       "viewset": "AlcJornadaPersonalApoyoViewSet",
+      "model": "AlcJornadaPersonalApoyo",
       "emits_global": false,
-      "emits_scoped": false,
+      "emits_scoped": true,
       "emitted_resources": [
         "jornada-personal-apoyo"
       ]
@@ -42,17 +367,29 @@
     {
       "name": "jornada-incidencia",
       "viewset": "AlcIncidenciaViewSet",
+      "model": "AlcIncidencia",
       "emits_global": false,
-      "emits_scoped": false,
+      "emits_scoped": true,
       "emitted_resources": [
         "jornada-incidencia"
       ]
     },
     {
-      "name": "jornada-incidencia-transporte",
-      "viewset": "AlcIncidenciaTransporteViewSet",
+      "name": "jornada-resumen",
+      "viewset": "AlcJornadaResumenViewSet",
+      "model": "AlcIncidencia",
       "emits_global": false,
       "emits_scoped": false,
+      "emitted_resources": [
+        "jornada-resumen"
+      ]
+    },
+    {
+      "name": "jornada-incidencia-transporte",
+      "viewset": "AlcIncidenciaTransporteViewSet",
+      "model": "AlcIncidenciaTransporte",
+      "emits_global": false,
+      "emits_scoped": true,
       "emitted_resources": [
         "jornada-incidencia-transporte"
       ]
@@ -60,8 +397,9 @@
     {
       "name": "jornada-conductor",
       "viewset": "AlcConductorViewSet",
+      "model": "AlcConductor",
       "emits_global": false,
-      "emits_scoped": false,
+      "emits_scoped": true,
       "emitted_resources": [
         "jornada-conductor"
       ]
@@ -69,8 +407,9 @@
     {
       "name": "jornada-vehiculo-ciudadano",
       "viewset": "AlcVehiculoCiudadanoViewSet",
+      "model": "AlcVehiculoCiudadano",
       "emits_global": false,
-      "emits_scoped": false,
+      "emits_scoped": true,
       "emitted_resources": [
         "jornada-vehiculo-ciudadano",
         "jornada-incidencia",
@@ -80,8 +419,9 @@
     {
       "name": "jornada-prueba",
       "viewset": "AlcPruebaViewSet",
+      "model": "AlcPrueba",
       "emits_global": false,
-      "emits_scoped": false,
+      "emits_scoped": true,
       "emitted_resources": [
         "jornada-prueba",
         "jornada-incidencia",
@@ -91,8 +431,9 @@
     {
       "name": "jornada-remision",
       "viewset": "AlcRemisionViewSet",
+      "model": "AlcRemision",
       "emits_global": false,
-      "emits_scoped": false,
+      "emits_scoped": true,
       "emitted_resources": [
         "jornada-remision",
         "jornada-incidencia",
@@ -102,8 +443,9 @@
     {
       "name": "jornada-ontario",
       "viewset": "AlcOntarioViewSet",
+      "model": "AlcOntario",
       "emits_global": false,
-      "emits_scoped": false,
+      "emits_scoped": true,
       "emitted_resources": [
         "jornada-ontario",
         "jornada-incidencia",
@@ -113,18 +455,29 @@
     {
       "name": "jornada-designado",
       "viewset": "AlcDesignadoViewSet",
+      "model": "AlcDesignado",
       "emits_global": false,
-      "emits_scoped": false,
+      "emits_scoped": true,
       "emitted_resources": [
         "jornada-designado",
         "jornada-incidencia",
         "jornada-incidencia-transporte"
       ]
+    },
+    {
+      "name": "system-settings",
+      "viewset": "SystemSettingsViewSet",
+      "model": "SystemSettings",
+      "emits_global": false,
+      "emits_scoped": true,
+      "emitted_resources": [
+        "system-settings"
+      ]
     }
   ],
   "views": [
     {
-      "name": "AvanzadaInicial.tsx",
+      "name": "jornadas/puntoAvanzada/AvanzadaInicial.tsx",
       "keeps_tabs_mounted": false,
       "has_focus_guard": true,
       "listeners": [
@@ -195,7 +548,7 @@
       ]
     },
     {
-      "name": "AvanzadaInicial.web.tsx",
+      "name": "jornadas/puntoAvanzada/AvanzadaInicial.web.tsx",
       "keeps_tabs_mounted": true,
       "has_focus_guard": true,
       "listeners": [
@@ -244,7 +597,7 @@
       ]
     },
     {
-      "name": "ServiciosInicial.tsx",
+      "name": "jornadas/serviciosPersonal/ServiciosInicial.tsx",
       "keeps_tabs_mounted": false,
       "has_focus_guard": true,
       "listeners": [
@@ -269,7 +622,7 @@
       ]
     },
     {
-      "name": "ServiciosInicial.web.tsx",
+      "name": "jornadas/serviciosPersonal/ServiciosInicial.web.tsx",
       "keeps_tabs_mounted": true,
       "has_focus_guard": true,
       "listeners": [
@@ -294,7 +647,7 @@
       ]
     },
     {
-      "name": "IncidenciasInicial.tsx",
+      "name": "jornadas/puntoIncidencias/IncidenciasInicial.tsx",
       "keeps_tabs_mounted": false,
       "has_focus_guard": true,
       "listeners": [
@@ -349,7 +702,7 @@
       ]
     },
     {
-      "name": "IncidenciasInicial.web.tsx",
+      "name": "jornadas/puntoIncidencias/IncidenciasInicial.web.tsx",
       "keeps_tabs_mounted": true,
       "has_focus_guard": true,
       "listeners": [
@@ -368,7 +721,20 @@
       ]
     },
     {
-      "name": "GestionInicial.tsx",
+      "name": "jornadas/Comunes/AlcoholimetroServicioHeader.tsx",
+      "keeps_tabs_mounted": false,
+      "has_focus_guard": false,
+      "listeners": [
+        {
+          "resource": "jornada-comision",
+          "invalidates": [
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "jornadas/puntoGestion/GestionInicial.tsx",
       "keeps_tabs_mounted": false,
       "has_focus_guard": true,
       "listeners": [
@@ -393,7 +759,7 @@
       ]
     },
     {
-      "name": "GestionInicial.web.tsx",
+      "name": "jornadas/puntoGestion/GestionInicial.web.tsx",
       "keeps_tabs_mounted": true,
       "has_focus_guard": true,
       "listeners": [
@@ -418,16 +784,5 @@
       ]
     }
   ],
-  "offline_mutations": [
-    {
-      "view": "IncidenciasInicial.tsx",
-      "handler": "handleSuccessSave",
-      "has_offline_fallback": false
-    },
-    {
-      "view": "GestionInicial.tsx",
-      "handler": "handleSuccessSave",
-      "has_offline_fallback": false
-    }
-  ]
+  "offline_mutations": []
 }

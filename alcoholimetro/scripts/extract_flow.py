@@ -1,3 +1,4 @@
+import ast
 import json
 import os
 import re
@@ -18,114 +19,210 @@ def read_text(path):
         return f.read()
 
 
+def discover_router_resources(backend_root):
+    viewset_to_resource = {}
+    for root, _, files in os.walk(backend_root):
+        if "urls.py" not in files:
+            continue
+        src = read_text(os.path.join(root, "urls.py"))
+        try:
+            tree = ast.parse(src)
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "register":
+                if len(node.args) >= 2:
+                    raw_route = node.args[0].value if isinstance(node.args[0], ast.Constant) else None
+                    vs_name = node.args[1].id if isinstance(node.args[1], ast.Name) else None
+                    basename = None
+                    for kw in node.keywords:
+                        if kw.arg == "basename" and isinstance(kw.value, ast.Constant):
+                            basename = kw.value.value
+                    res_name = basename or raw_route
+                    if vs_name and isinstance(res_name, str):
+                        viewset_to_resource[vs_name] = res_name
+    return viewset_to_resource
+
+
+def discover_signals(backend_root):
+    model_to_emits = {}
+    for root, _, files in os.walk(backend_root):
+        if "signals.py" not in files:
+            continue
+        src = read_text(os.path.join(root, "signals.py"))
+        try:
+            tree = ast.parse(src)
+        except SyntaxError:
+            continue
+
+        fn_emits = {}
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef):
+                emits = []
+                for sub in ast.walk(node):
+                    if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name) and sub.func.id == "emitir_ws":
+                        if len(sub.args) >= 3 and isinstance(sub.args[2], ast.Constant) and isinstance(sub.args[2].value, str):
+                            emits.append(sub.args[2].value)
+                fn_emits[node.name] = emits
+
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and node.decorator_list:
+                senders = []
+                for dec in node.decorator_list:
+                    if isinstance(dec, ast.Call):
+                        for kw in dec.keywords:
+                            if kw.arg == "sender" and isinstance(kw.value, ast.Name):
+                                senders.append(kw.value.id)
+                called_emits = list(fn_emits.get(node.name, []))
+                for sub in ast.walk(node):
+                    if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name) and sub.func.id in fn_emits:
+                        called_emits.extend(fn_emits[sub.func.id])
+                for s in senders:
+                    model_to_emits.setdefault(s, [])
+                    for e in called_emits:
+                        if e not in model_to_emits[s]:
+                            model_to_emits[s].append(e)
+    return model_to_emits
+
+
+def infer_model_from_class(cls_node):
+    for stmt in cls_node.body:
+        if isinstance(stmt, ast.Assign):
+            for tgt in stmt.targets:
+                if isinstance(tgt, ast.Name) and tgt.id == "model" and isinstance(stmt.value, ast.Name):
+                    return stmt.value.id
+                if isinstance(tgt, ast.Name) and tgt.id == "queryset":
+                    if isinstance(stmt.value, ast.Call) and isinstance(stmt.value.func, ast.Attribute):
+                        if isinstance(stmt.value.func.value, ast.Attribute) and isinstance(stmt.value.func.value.value, ast.Name):
+                            return stmt.value.func.value.value.id
+    return None
+
+
 def extract_backend_mutations(backend_root):
-    viewsets_src = read_text(os.path.join(backend_root, "Registros", "viewsets.py"))
-    signals_src = read_text(os.path.join(backend_root, "Registros", "signals.py"))
-
-    signal_models = set()
-    for m in re.finditer(r"@receiver\(\[post_save,\s*post_delete\],\s*sender=(\w+)\)", signals_src):
-        signal_models.add(m.group(1))
-
-    signal_emits = []
-    sync_block = re.search(r"def _sincronizar_avanzada_en_commit.*?(?=\ndef |\Z)", signals_src, re.S)
-    if sync_block:
-        for em in re.finditer(r'emitir_ws\([^,]+,\s*[^,]+,\s*"([^"]+)"', sync_block.group(0)):
-            signal_emits.append(em.group(1))
-
-    resource_map = {
-        "AlcJornadaViewSet": ("jornada", "AlcJornada"),
-        "AlcUbicacionComisionViewSet": ("jornada-comision", "AlcUbicacionComision"),
-        "AlcJornadaPersonalViewSet": ("jornada-personal", "AlcJornadaPersonal"),
-        "AlcJornadaPersonalApoyoViewSet": ("jornada-personal-apoyo", "AlcJornadaPersonalApoyo"),
-        "AlcIncidenciaViewSet": ("jornada-incidencia", "AlcIncidencia"),
-        "AlcIncidenciaTransporteViewSet": ("jornada-incidencia-transporte", "AlcIncidenciaTransporte"),
-        "AlcConductorViewSet": ("jornada-conductor", "AlcConductor"),
-        "AlcVehiculoCiudadanoViewSet": ("jornada-vehiculo-ciudadano", "AlcVehiculoCiudadano"),
-        "AlcPruebaViewSet": ("jornada-prueba", "AlcPrueba"),
-        "AlcRemisionViewSet": ("jornada-remision", "AlcRemision"),
-        "AlcOntarioViewSet": ("jornada-ontario", "AlcOntario"),
-        "AlcDesignadoViewSet": ("jornada-designado", "AlcDesignado"),
-    }
-
+    viewset_to_resource = discover_router_resources(backend_root)
+    model_to_emits = discover_signals(backend_root)
     mutations = []
-    class_blocks = re.split(r"(?=^class |\n@with_ws)", viewsets_src, flags=re.M)
-    for blk in class_blocks:
-        cls_match = re.search(r"class\s+(\w+)\(", blk)
-        if not cls_match:
+
+    for root, _, files in os.walk(backend_root):
+        if "viewsets.py" not in files:
             continue
-        cls_name = cls_match.group(1)
-        if cls_name not in resource_map:
+        src = read_text(os.path.join(root, "viewsets.py"))
+        try:
+            tree = ast.parse(src)
+        except SyntaxError:
             continue
-        res_name, model_name = resource_map[cls_name]
-        emits_global = "emitir_ws_global(" in blk
-        emits_scoped = "@with_ws(" in blk or "emitir_ws(" in blk
-        emitted = [res_name]
-        if model_name in signal_models:
-            for se in signal_emits:
-                if se not in emitted:
-                    emitted.append(se)
-        mutations.append({
-            "name": res_name,
-            "viewset": cls_name,
-            "emits_global": emits_global,
-            "emits_scoped": emits_scoped,
-            "emitted_resources": emitted,
-        })
+
+        for node in tree.body:
+            if not isinstance(node, ast.ClassDef):
+                continue
+            if node.name not in viewset_to_resource:
+                continue
+            res_name = viewset_to_resource[node.name]
+            model_name = infer_model_from_class(node)
+
+            has_with_ws = any(
+                isinstance(d, ast.Call) and isinstance(d.func, ast.Name) and d.func.id == "with_ws"
+                for d in node.decorator_list
+            )
+            emits_global = False
+            emits_scoped = has_with_ws
+            for sub in ast.walk(node):
+                if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name):
+                    if sub.func.id == "emitir_ws_global":
+                        emits_global = True
+                    elif sub.func.id == "emitir_ws":
+                        emits_scoped = True
+
+            emitted = [res_name]
+            if model_name and model_name in model_to_emits:
+                for se in model_to_emits[model_name]:
+                    if se not in emitted:
+                        emitted.append(se)
+
+            mutations.append({
+                "name": res_name,
+                "viewset": node.name,
+                "model": model_name,
+                "emits_global": emits_global,
+                "emits_scoped": emits_scoped,
+                "emitted_resources": emitted,
+            })
+
     return mutations
 
 
+def extract_balanced_block(src, start_idx):
+    depth = 0
+    for i in range(start_idx, len(src)):
+        if src[i] == "{":
+            depth += 1
+        elif src[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return src[start_idx : i + 1]
+    return ""
+
+
 def extract_frontend_views(frontend_root):
-    jornadas_dir = os.path.join(frontend_root, "App", "view", "jornadas")
+    views_root = os.path.join(frontend_root, "App", "view")
     views = []
     offline_mutations = []
 
-    for root, _, files in os.walk(jornadas_dir):
+    for root, _, files in os.walk(views_root):
         for fname in sorted(files):
-            if not (fname.endswith("Inicial.tsx") or fname.endswith("Inicial.web.tsx")):
+            if not fname.endswith(".tsx"):
                 continue
             fpath = os.path.join(root, fname)
+            rel_view = os.path.relpath(fpath, views_root).replace("\\", "/")
             src = read_text(fpath)
             is_web = fname.endswith(".web.tsx")
 
-            ws_effects = re.findall(
-                r"useEffect\(\(\)\s*=>\s*\{(.*?registrosService\.onResource.*?)\},\s*\[([^\]]*)\]\)",
-                src,
-                re.S,
-            )
-            has_focus_guard = any("if (!isFocused) return" in body for body, _ in ws_effects)
+            if "onResource(" in src:
+                ws_effects = re.findall(
+                    r"useEffect\(\(\)\s*=>\s*\{(.*?registrosService\.onResource.*?)\},\s*\[([^\]]*)\]\)",
+                    src,
+                    re.S,
+                )
+                has_focus_guard = any("if (!isFocused) return" in body for body, _ in ws_effects)
 
-            listeners = []
-            for body, _ in ws_effects:
-                fn_invalidates = {}
-                for fn_m in re.finditer(r"const\s+(\w+)\s*=\s*\(\)\s*=>\s*\{(.*?)\};", body, re.S):
-                    qkeys = re.findall(r"invalidateQueries\(\{\s*queryKey:\s*\[\s*'([^']+)'", fn_m.group(2))
-                    fn_invalidates[fn_m.group(1)] = qkeys
+                listeners = []
+                for body, _ in ws_effects:
+                    fn_invalidates = {}
+                    for fn_m in re.finditer(r"const\s+(\w+)\s*=\s*\(\)\s*=>\s*\{(.*?)\};", body, re.S):
+                        qkeys = re.findall(r"invalidateQueries\(\{\s*queryKey:\s*\[\s*'([^']+)'", fn_m.group(2))
+                        fn_invalidates[fn_m.group(1)] = qkeys
 
-                for on_m in re.finditer(r"onResource\(\s*'([^']+)'\s*,\s*(\w+|\(\)\s*=>\s*\{.*?\})\s*\)", body, re.S):
-                    res = on_m.group(1)
-                    handler = on_m.group(2).strip()
-                    if handler in fn_invalidates:
-                        qkeys = fn_invalidates[handler]
-                    else:
-                        qkeys = re.findall(r"invalidateQueries\(\{\s*queryKey:\s*\[\s*'([^']+)'", handler)
-                    listeners.append({"resource": res, "invalidates": qkeys})
+                    for on_m in re.finditer(r"onResource\(\s*'([^']+)'\s*,\s*(\w+|\(\)\s*=>\s*\{.*?\})\s*\)", body, re.S):
+                        res = on_m.group(1)
+                        handler = on_m.group(2).strip()
+                        if handler in fn_invalidates:
+                            qkeys = fn_invalidates[handler]
+                        else:
+                            qkeys = re.findall(r"invalidateQueries\(\{\s*queryKey:\s*\[\s*'([^']+)'", handler)
+                        listeners.append({"resource": res, "invalidates": qkeys})
 
-            views.append({
-                "name": fname,
-                "keeps_tabs_mounted": is_web,
-                "has_focus_guard": has_focus_guard,
-                "listeners": listeners,
-            })
-
-            save_m = re.search(r"const\s+handleSuccessSave\s*=\s*\(\)\s*=>\s*\{(.*?)\};", src, re.S)
-            if save_m:
-                body = save_m.group(1)
-                has_ws_fallback = "readyState !== 1" in body
-                offline_mutations.append({
-                    "view": fname,
-                    "handler": "handleSuccessSave",
-                    "has_offline_fallback": has_ws_fallback,
+                views.append({
+                    "name": rel_view,
+                    "keeps_tabs_mounted": is_web,
+                    "has_focus_guard": has_focus_guard,
+                    "listeners": listeners,
                 })
+
+            for m in re.finditer(r"useMutation\(\s*\{", src):
+                mut_block = extract_balanced_block(src, m.end() - 1)
+                if "invalidateQueries" not in mut_block and "onSuccess" in mut_block:
+                    on_succ = re.search(r"onSuccess\s*:\s*(\([^)]*\)\s*=>\s*\{|\w+)", mut_block)
+                    if on_succ:
+                        ref = on_succ.group(1).strip()
+                        if ref.isidentifier():
+                            fn_m = re.search(rf"const\s+{re.escape(ref)}\s*=\s*\([^)]*\)\s*=>\s*\{{", src)
+                            if fn_m:
+                                fn_body = extract_balanced_block(src, fn_m.end() - 1)
+                                offline_mutations.append({
+                                    "view": rel_view,
+                                    "handler": ref,
+                                    "has_offline_fallback": "readyState !== 1" in fn_body,
+                                })
 
     return views, offline_mutations
 

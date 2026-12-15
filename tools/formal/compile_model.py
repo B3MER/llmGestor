@@ -105,7 +105,7 @@ def compile_alloy(model, out_als):
         f.write("\n".join(als_lines))
 
 
-def compile_tla(model, out_tla, out_cfg):
+def compile_tla(model, specs_dir):
     mutations = model.get("mutations", [])
     views = model.get("views", [])
     offline_checks = model.get("offline_mutations", [])
@@ -128,55 +128,60 @@ def compile_tla(model, out_tla, out_cfg):
 
     all_offline_ok = "TRUE" if all(o.get("has_offline_fallback", False) for o in offline_checks) else "FALSE"
 
-    tla_lines = [
-        "---- MODULE concurrency ----",
+    fanout_tla = "\n".join([
+        "---- MODULE concurrency_fanout ----",
         "EXTENDS Naturals",
-        "",
-        "CONSTANTS MaxMutations, MaxFanoutPerMutation, AllOfflineFallbacksPresent",
-        "",
-        "VARIABLES mutations, webGets, offlineOk",
-        "",
-        "Init ==",
-        "    /\\ mutations = 0",
-        "    /\\ webGets = 0",
-        "    /\\ offlineOk = AllOfflineFallbacksPresent",
-        "",
+        "CONSTANTS MaxMutations, MaxFanoutPerMutation",
+        "VARIABLES mutations, webGets",
+        "Init == /\\ mutations = 0 /\\ webGets = 0",
         "MutateOnline ==",
         "    /\\ mutations < MaxMutations",
         "    /\\ mutations' = mutations + 1",
         "    /\\ webGets' = webGets + MaxFanoutPerMutation",
-        "    /\\ UNCHANGED offlineOk",
-        "",
         "Next == MutateOnline",
-        "",
-        "AtMostOneGetPerMutation ==",
-        "    webGets <= mutations",
-        "",
-        "OfflineNeverDropped ==",
-        "    offlineOk = TRUE",
-        "",
+        "AtMostOneGetPerMutation == webGets <= mutations",
         "====",
         "",
-    ]
-
-    cfg_lines = [
+    ])
+    fanout_cfg = "\n".join([
         "CONSTANTS",
         "    MaxMutations = 2",
         f"    MaxFanoutPerMutation = {max_fanout}",
-        f"    AllOfflineFallbacksPresent = {all_offline_ok}",
-        "",
         "INIT Init",
         "NEXT Next",
-        "",
         "INVARIANT AtMostOneGetPerMutation",
+        "",
+    ])
+
+    offline_tla = "\n".join([
+        "---- MODULE concurrency_offline ----",
+        "EXTENDS Naturals",
+        "CONSTANTS AllOfflineFallbacksPresent",
+        "VARIABLES offlineOk",
+        "Init == offlineOk = AllOfflineFallbacksPresent",
+        "Next == UNCHANGED offlineOk",
+        "OfflineNeverDropped == offlineOk = TRUE",
+        "====",
+        "",
+    ])
+    offline_cfg = "\n".join([
+        "CONSTANTS",
+        f"    AllOfflineFallbacksPresent = {all_offline_ok}",
+        "INIT Init",
+        "NEXT Next",
         "INVARIANT OfflineNeverDropped",
         "",
-    ]
+    ])
 
-    with open(out_tla, "w", encoding="utf-8") as f:
-        f.write("\n".join(tla_lines))
-    with open(out_cfg, "w", encoding="utf-8") as f:
-        f.write("\n".join(cfg_lines))
+    with open(os.path.join(specs_dir, "concurrency_fanout.tla"), "w", encoding="utf-8") as f:
+        f.write(fanout_tla)
+    with open(os.path.join(specs_dir, "concurrency_fanout.cfg"), "w", encoding="utf-8") as f:
+        f.write(fanout_cfg)
+    with open(os.path.join(specs_dir, "concurrency_offline.tla"), "w", encoding="utf-8") as f:
+        f.write(offline_tla)
+    with open(os.path.join(specs_dir, "concurrency_offline.cfg"), "w", encoding="utf-8") as f:
+        f.write(offline_cfg)
+
     return max_fanout, all_offline_ok == "TRUE", fanout_details
 
 
@@ -191,11 +196,8 @@ def compile_project(project):
         model = json.load(f)
 
     out_als = os.path.join(specs_dir, "topology.als")
-    out_tla = os.path.join(specs_dir, "concurrency.tla")
-    out_cfg = os.path.join(specs_dir, "concurrency.cfg")
-
     compile_alloy(model, out_als)
-    max_fanout, offline_ok, fanout_details = compile_tla(model, out_tla, out_cfg)
+    max_fanout, offline_ok, fanout_details = compile_tla(model, specs_dir)
 
     print(json.dumps({
         "status": "OK",

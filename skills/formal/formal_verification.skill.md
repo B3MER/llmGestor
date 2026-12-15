@@ -19,3 +19,4 @@
 ## 3. Anti-Patrones Prohibidos
 - ❌ **PROHIBIDO** inventar resultados de Alloy o TLA+ si Java o los `.jar` no están presentes (`prove the floor`).
 - ❌ **PROHIBIDO** modificar o debilitar invariantes para ocultar un contraejemplo.
+- ❌ **PROHIBIDO** el *overfitting* en extractores o specs (prohibido buscar nombres concretos de funciones/clases para detectar un fallo conocido; usar descubrimiento dinámico universal).

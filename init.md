@@ -62,6 +62,7 @@ Este documento es el **Harness Central y Despachador Universal** para gestionar 
        1. **Prove the floor**: Si una petición es imposible, explicar el límite exacto con evidencia; toda optimización exige línea base previa (`bench.py snapshot --label before`).
        2. **Don't edit, skip, or delete any test**: Prohibido alterar, omitir (`.skip`) o eliminar archivos de test; `universal_gatekeeper.py` y `bench.py` bloquean cualquier tampering.
        3. **Time it with `bench.py`**: Toda mejora de rendimiento o reducción de lógica se mide antes y después con `python3 ~/llmGestor/bench/bench.py` (`snapshot` + `compare`).
+       4. **Cero *Overfitting* (Regla Madre)**: Prohibido hardcodear nombres de funciones, listas cerradas o condiciones a medida en specs (Alloy/TLA+), extractores, tests o auditorías; todo debe descubrirse dinámicamente por propiedades universales.
      - Sincronización multi-máquina del propio repo `llmgestor`: `python3 ~/llmGestor/scripts/sync_gestor.py -m "mensaje"`.
   5. **Manejo Determinista de Cola y Refinamientos**:
      - Para archivos en cola: `python3 ~/llmGestor/core/session_tracker.py <proyecto> lock/complete <ruta_archivo>`
