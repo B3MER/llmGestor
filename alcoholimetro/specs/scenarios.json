@@ -1,0 +1,32 @@
+{
+  "project": "alcoholimetro",
+  "scenarios": [
+    {
+      "id": "escenario_mismo_punto",
+      "name": "2 tecnicos + 1 supervisor movil (Punto 1) + supervisor Web",
+      "description": "Validar topologia sin broadcast duplicado, concurrencia WS, lock 409 y maximo 1 GET resumen por mutacion",
+      "tools": ["alloy", "tla_plus"],
+      "alloy_spec": "topology.als",
+      "tla_spec": "concurrency.tla",
+      "tla_cfg": "concurrency.cfg",
+      "invariants": ["NoDuplicateBroadcast", "NoUnprotectedHiddenBox", "AtMostOneGetPerMutation"]
+    },
+    {
+      "id": "escenario_otro_punto",
+      "name": "Tecnicos en Punto 1 + supervisor movil en Punto 2 + supervisor Web",
+      "description": "Validar aislamiento de canales por comision sin eventos fantasma entre puntos",
+      "tools": ["alloy"],
+      "alloy_spec": "topology.als",
+      "invariants": ["NoDuplicateBroadcast"]
+    },
+    {
+      "id": "escenario_ws_caido",
+      "name": "Tecnico sin WS crea/edita ticket en campo",
+      "description": "Validar fallback offline con readyState !== 1 cuando WS cae",
+      "tools": ["tla_plus"],
+      "tla_spec": "concurrency.tla",
+      "tla_cfg": "concurrency.cfg",
+      "invariants": ["OfflineNeverDropped"]
+    }
+  ]
+}

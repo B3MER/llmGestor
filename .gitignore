@@ -10,3 +10,4 @@ bench/runs/
 .DS_Store
 *.swp
 *.tmp
+tools/formal/jars/*.jar

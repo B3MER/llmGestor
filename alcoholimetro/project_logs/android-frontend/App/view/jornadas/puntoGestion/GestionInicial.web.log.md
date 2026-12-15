@@ -59,3 +59,15 @@
 - **Cambio realizado**: Se eliminaron variables, wrappers y constantes de un solo uso pasandolas inline
 - **Motivo**: Simplificacion sin afectar memoizacion ni logica de negocio
 - **Estado**: OK
+
+### [2026-12-15 11:22] — Evitar rafaga WS en Web (isFocused + debounce)
+- **Zonas afectadas**: useEffect WS
+- **Cambio realizado**: Se agrego guarda isFocused y crearInvalidacionDebounced(200ms) en listeners WS Web
+- **Motivo**: Evitar 4+ GET /jornada-resumen/ simultaneos ante 1 PATCH movil
+- **Estado**: OK
+
+### [2026-12-15 11:27] — Agregar guarda isFocused en listeners WS Web
+- **Zonas afectadas**: useEffect WS
+- **Cambio realizado**: Se agrego if (!isFocused) return en listeners WS de pantallas web (y uso de consultarResumenJornada en AvanzadaInicial.web)
+- **Motivo**: Evitar peticiones duplicadas de pestañas web ocultas sin crear sobre-logica
+- **Estado**: OK

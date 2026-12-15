@@ -29,3 +29,9 @@
 - **Cambio realizado**: Quitado fallback en consultarResumenJornada y lógica de permisos en consultarComisionesJornada
 - **Motivo**: Delegar reglas de permisos al backend
 - **Estado**: OK
+
+### [2026-12-15 11:22] — Evitar rafaga WS en Web (isFocused + debounce)
+- **Zonas afectadas**: useEffect WS
+- **Cambio realizado**: Se agrego guarda isFocused y crearInvalidacionDebounced(200ms) en listeners WS Web
+- **Motivo**: Evitar 4+ GET /jornada-resumen/ simultaneos ante 1 PATCH movil
+- **Estado**: OK

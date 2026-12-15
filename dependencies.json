@@ -4,7 +4,20 @@
   "system": {
     "git": ">=2.30",
     "python": ">=3.11",
-    "node": ">=20.0"
+    "node": ">=20.0",
+    "java": ">=17 (requerido para TLA+ y Alloy)"
+  },
+  "formal": {
+    "tla_plus": {
+      "jar": "tools/formal/jars/tla2tools.jar",
+      "url": "https://github.com/tlaplus/tlaplus/releases/latest/download/tla2tools.jar",
+      "entry": "tlc2.TLC"
+    },
+    "alloy": {
+      "jar": "tools/formal/jars/org.alloytools.alloy.dist.jar",
+      "url": "https://github.com/AlloyTools/org.alloytools.alloy/releases/latest/download/org.alloytools.alloy.dist.jar",
+      "entry": "edu.mit.csail.sdg.alloy4whole.SimpleCLI"
+    }
   },
   "languages": {
     "python": {
