@@ -10,6 +10,29 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 from schema import emit_json, make_result
 
 
+def find_ruff(abs_path):
+    direct = shutil.which("ruff")
+    if direct:
+        return direct
+    exe_cand = os.path.join(os.path.dirname(sys.executable), "ruff")
+    if os.path.exists(exe_cand):
+        return exe_cand
+    cur = os.path.dirname(abs_path)
+    while cur and cur != os.path.dirname(cur):
+        for venv_name in (".venv", "venv"):
+            cand = os.path.join(cur, venv_name, "bin", "ruff")
+            if os.path.exists(cand):
+                return cand
+        if os.path.exists(os.path.join(cur, "Pipfile")) and shutil.which("pipenv"):
+            res = subprocess.run(["pipenv", "--venv"], cwd=cur, capture_output=True, text=True)
+            if res.returncode == 0 and res.stdout.strip():
+                cand = os.path.join(res.stdout.strip(), "bin", "ruff")
+                if os.path.exists(cand):
+                    return cand
+        cur = os.path.dirname(cur)
+    return None
+
+
 def find_unused_imports(tree):
     imported = {}
     used = set()
@@ -61,7 +84,7 @@ def run_tool(file_path, mode="check"):
     diagnostics = []
 
     if mode == "fix":
-        ruff_bin = shutil.which("ruff")
+        ruff_bin = find_ruff(abs_path)
         if ruff_bin:
             before_bytes = source.encode("utf-8")
             subprocess.run([ruff_bin, "check", "--select", "I", "--fix", abs_path], capture_output=True, text=True)
