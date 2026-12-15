@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "description": "Intermediate Representation universal para analisis de complejidad de consultas a base de datos (O(1), O(log N), O(N), O(N^2)) y escaneos no acotados.",
+  "required_root_keys": ["project", "endpoints"],
+  "endpoint_required_keys": [
+    "name",
+    "url",
+    "n_low",
+    "queries_low",
+    "n_high",
+    "queries_high",
+    "duplicate_queries_high",
+    "unbounded_scan",
+    "avg_ms",
+    "payload_kb"
+  ]
+}

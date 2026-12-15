@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "project": "alcoholimetro",
+  "total_endpoints": 44,
+  "findings": [],
+  "tla": {
+    "status": "PASS",
+    "tool": "tla_plus",
+    "spec": "/home/sheimo/llmGestor/alcoholimetro/specs/db_invariants.tla",
+    "duration_ms": 388
+  }
+}
