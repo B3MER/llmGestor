@@ -81,9 +81,13 @@ def run_organizer(abs_file, sub_root, fix_mode):
     mode = "fix" if fix_mode else "check"
     if abs_file.endswith(".py"):
         tool = [sys.executable, os.path.join(GESTOR_ROOT, "tools", "python", "organizador_de_codigo.py"), abs_file, "--mode", mode]
+        if sub_root:
+            tool.extend(["--root", sub_root])
         return subprocess.run(tool, capture_output=True, text=True)
     if abs_file.endswith((".ts", ".tsx", ".js", ".jsx")):
-        tool = ["node", os.path.join(GESTOR_ROOT, "tools", "typescript", "organizador_de_codigo.mjs"), abs_file, "--mode", mode, "--root", sub_root]
+        tool = ["node", os.path.join(GESTOR_ROOT, "tools", "typescript", "organizador_de_codigo.mjs"), abs_file, "--mode", mode]
+        if sub_root:
+            tool.extend(["--root", sub_root])
         return subprocess.run(tool, capture_output=True, text=True)
     return None
 

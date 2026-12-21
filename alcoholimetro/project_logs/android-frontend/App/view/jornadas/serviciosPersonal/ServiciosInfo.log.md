@@ -11,3 +11,9 @@
 - **Cambio realizado**: Reemplazar *Read por *List y leer comisionActiva.servicio directo
 - **Motivo**: Eliminar obtenerDescripcionO innecesario en listado
 - **Estado**: ok
+
+### [2026-12-18 13:03] — Renderizar personal asignado en WebCardGrid cols=2 en web
+- **Zonas afectadas**: ServiciosInfo
+- **Cambio realizado**: Envuelto AlcoholimetroPersonal en WebCardGrid cols=2 cuando Platform.OS === 'web'
+- **Motivo**: Evitar tarjetas gigantes de 1 columna en detalle web de 3.1
+- **Estado**: PASS

@@ -140,3 +140,11 @@ export default function ElementoForm({ visible, elementoEdit, onClose, onSuccess
 - ❌ **PROHIBIDO definir utilidades (`obtenerIdO`, `limpiarPayload`, `esTurnoDiurno`, etc.) dentro de `types/index.ts`**; deben importarse desde `@/App/helpers`.
 - ❌ **PROHIBIDO pasar la prop `edit` a `TextInput` o `TextArea`**.
 - ❌ **PROHIBIDO pasar opciones como objeto** `{ campo: lista }` o usar `[]` inline en lugar de `EMPTY_OPTIONS`.
+
+
+---
+
+## 4. Alineación de Formularios Web (`*.web.tsx`)
+- En grillas de 2 columnas dentro de `Sheet`, cada fila debe usar `flex-row flex-wrap items-start gap-4` para mantener alineados los labels e inputs incluso cuando un campo muestre contador (`maxLength`) o mensaje de error.
+- Cada columna usa `w-full sm:w-[48%] sm:flex-1` con `containerClass="mb-0"` en los inputs.
+- Si la última fila tiene un solo campo impar, incluir un espaciador `<View className="hidden sm:block sm:w-[48%] sm:flex-1" />` para conservar exactamente el mismo ancho de columna.

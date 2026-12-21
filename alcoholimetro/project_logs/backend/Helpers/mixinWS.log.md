@@ -29,3 +29,9 @@
 - **Cambio realizado**: Leer event y data directos validando isinstance(data, dict)
 - **Motivo**: Cumplir regla Zero Fallbacks
 - **Estado**: ok
+
+### [2026-12-16 09:15] — Envolver emisiones WS en transaction.on_commit
+- **Zonas afectadas**: wrapper y destroy de with_ws
+- **Cambio realizado**: Agregado transaction.on_commit en emitir_ws de create/update/destroy
+- **Motivo**: Evitar pre-commit WS race cuando el ViewSet usa transaction.atomic
+- **Estado**: PASS

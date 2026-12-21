@@ -71,3 +71,15 @@
 - **Cambio realizado**: Se eliminaron variables, wrappers y constantes de un solo uso pasandolas inline
 - **Motivo**: Simplificacion sin afectar memoizacion ni logica de negocio
 - **Estado**: OK
+
+### [2026-12-15 14:13] — Invalidacion selectiva WS y canalId en AvanzadaTransporteForm
+- **Zonas afectadas**: useEffect WS y renderizado AvanzadaTransporteForm
+- **Cambio realizado**: Usar invalidarResumen para prueba/remision/ontario/designado/vehiculo y pasar comisionId={targetComisionId}
+- **Motivo**: Eliminar fanout 2x en movil y habilitar presencia en edicion de transporte
+- **Estado**: PASS
+
+### [2026-12-16 07:26] — Invalidar jornada-incidencia-transporte dentro de unsubIncidencia
+- **Zonas afectadas**: useEffect WS unsubIncidencia
+- **Cambio realizado**: Agregada invalidacion de ['jornada-incidencia-transporte'] al recibir evento jornada-incidencia
+- **Motivo**: Mantener actualizada en vivo la tabla de transportes en movil sin duplicar eventos WS en backend
+- **Estado**: PASS

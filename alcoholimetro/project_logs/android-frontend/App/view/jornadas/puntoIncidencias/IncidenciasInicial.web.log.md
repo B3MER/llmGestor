@@ -47,3 +47,21 @@
 - **Cambio realizado**: Se agrego if (!isFocused) return en listeners WS de pantallas web (y uso de consultarResumenJornada en AvanzadaInicial.web)
 - **Motivo**: Evitar peticiones duplicadas de pestañas web ocultas sin crear sobre-logica
 - **Estado**: OK
+
+### [2026-12-17 15:23] — Homologar vista web con estandar Inicial.web
+- **Zonas afectadas**: hayFiltrosActivos, contenedor de filtros, memo
+- **Cambio realizado**: Extraido hayFiltrosActivos, alineado contenedor con items-end y envuelto export en memo
+- **Motivo**: Cumplir estandar Inicial.web
+- **Estado**: PASS
+
+### [2026-12-18 13:03] — Renderizar tarjetas de incidencias en WebCardGrid
+- **Zonas afectadas**: IncidenciasInicialWeb
+- **Cambio realizado**: Envuelto listado y skeleton en WebCardGrid cols=3
+- **Motivo**: Adaptar 3.3 web a grilla responsive de tarjetas
+- **Estado**: PASS
+
+### [2026-12-18 13:46] — Migracion de WebCardGrid a CardGrid
+- **Zonas afectadas**: IncidenciasInicialWeb
+- **Cambio realizado**: Reemplazado import y uso de WebCardGrid por CardGrid tras revertir unificacion 3.3.
+- **Motivo**: Compatibilidad con CardGrid en stage
+- **Estado**: PASS

@@ -41,3 +41,15 @@
 - **Cambio realizado**: Se eliminaron imports/props sin uso y se pasaron inline variables y wrappers de un solo uso
 - **Motivo**: Simplificacion sin afectar memoizacion ni API publica
 - **Estado**: OK
+
+### [2026-12-17 15:26] — Evitar desbordamiento horizontal al buscar y tabular en ComboboxesWeb
+- **Zonas afectadas**: ComboboxesWeb, ComboboxOptionRow
+- **Cambio realizado**: Aplicado min-w-0/minWidth:0 en RNTextInput y fila de busqueda, shrink-0 en iconos/boton limpiar, numberOfLines=1 en opciones y minDropdownWidth=220
+- **Motivo**: Prevenir desplazamiento horizontal del dropdown en campos estrechos al escribir o usar Tab
+- **Estado**: PASS
+
+### [2026-12-17 15:47] — Migrar ComboboxesWeb a WebDropdownPortal KISS
+- **Zonas afectadas**: ComboboxesWeb
+- **Cambio realizado**: Reemplazado Modal bloqueante y OptionRow duplicado por WebDropdownPortal y DropdownOptionRow con toggle en click
+- **Motivo**: Cambiar entre dropdowns en 1 click y reducir codigo duplicado
+- **Estado**: PASS

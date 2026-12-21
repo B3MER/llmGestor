@@ -35,3 +35,9 @@
 - **Cambio realizado**: Precarga de valores reales en reset y eliminacion de prop edit
 - **Motivo**: Permitir edicion directa sobre texto y suprimir logica artesanal
 - **Estado**: PASS
+
+### [2026-12-15 14:13] — Soporte de comisionId para presencia en edicion
+- **Zonas afectadas**: Props y useEditingPresence
+- **Cambio realizado**: Agregada prop comisionId: number | null y pasada a useEditingPresence
+- **Motivo**: Habilitar bloqueo/aviso de edicion concurrente entre usuarios
+- **Estado**: PASS

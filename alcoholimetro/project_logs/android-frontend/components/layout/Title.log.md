@@ -11,3 +11,9 @@
 - **Cambio realizado**: Creado componente Title con title, subtitle y className
 - **Motivo**: Encabezado estándar para vistas PC
 - **Estado**: OK
+
+### [2026-12-18 13:40] — Guard web-only en Title
+- **Zonas afectadas**: Title
+- **Cambio realizado**: Retorna null cuando Platform.OS !== 'web'.
+- **Motivo**: Evitar condicionales repetidos en vistas unificadas
+- **Estado**: PASS

@@ -35,3 +35,9 @@
 - **Cambio realizado**: Se eliminaron imports/props sin uso y se pasaron inline variables y wrappers de un solo uso
 - **Motivo**: Simplificacion sin afectar memoizacion ni API publica
 - **Estado**: OK
+
+### [2026-12-17 13:02] — Homologar altura de Header a h-12
+- **Zonas afectadas**: Contenedor interno Header
+- **Cambio realizado**: Cambiada altura de h-11 a h-12
+- **Motivo**: Alinear altura con ServiciosHeader y AlcoholimetroServicioHeader
+- **Estado**: PASS

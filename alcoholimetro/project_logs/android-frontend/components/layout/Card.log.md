@@ -29,3 +29,21 @@
 - **Cambio realizado**: Se eliminaron imports/props sin uso y se pasaron inline variables y wrappers de un solo uso
 - **Motivo**: Simplificacion sin afectar memoizacion ni API publica
 - **Estado**: OK
+
+### [2026-12-18 12:41] — Renderizar footer web con Ver detalle condicional y botones iLeft/iRight
+- **Zonas afectadas**: Card
+- **Cambio realizado**: En Platform.OS === 'web' muestra Ver detalle solo cuando existe onPress y renderiza botones iLeft/onLeft y iRight/onRight sin swipe
+- **Motivo**: Centralizar acciones de tarjeta en web y movil sin duplicar codigo
+- **Estado**: PASS
+
+### [2026-12-18 12:53] — Fijar footer web de Card al fondo con flex-1 justify-between
+- **Zonas afectadas**: Card.innerContent
+- **Cambio realizado**: Aplicado flex-1 justify-between en innerContent agrupando el cuerpo superior
+- **Motivo**: Mantener Ver detalle y botones alineados abajo en tarjetas de distinta altura
+- **Estado**: PASS
+
+### [2026-12-18 13:16] — Corregir colapso flex-1 en Android y agregar leftVariant y guarda !editingBy
+- **Zonas afectadas**: Card
+- **Cambio realizado**: Aplicado flex-1 justify-between solo cuando hasWebFooter es true, agregado leftVariant y ocultados botones web cuando editingBy esta activo
+- **Motivo**: Evitar colapso vertical en Android y estandarizar variantes de botones
+- **Estado**: PASS

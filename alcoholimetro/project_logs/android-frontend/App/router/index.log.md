@@ -17,3 +17,9 @@
 - **Cambio realizado**: Elimina index.web.tsx y AppHeader.tsx, inyecta Header y delega rutas/posicion/centro a tabConfig por plataforma
 - **Motivo**: Cumplir DRY y KISS en navegacion movil/web
 - **Estado**: Completado
+
+### [2026-12-17 13:16] — Usar verificarActualizacionApp desde helpers y Login desde system
+- **Zonas afectadas**: imports y SystemSettings listener
+- **Cambio realizado**: Eliminada logica inline de actualizacion y actualizado import a App/view/system/Login
+- **Motivo**: Limpiar router y reorganizar vistas de sistema
+- **Estado**: PASS

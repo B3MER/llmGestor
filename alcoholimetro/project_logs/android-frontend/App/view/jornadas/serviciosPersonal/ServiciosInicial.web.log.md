@@ -95,3 +95,39 @@
 - **Cambio realizado**: Se agrego if (!isFocused) return en listeners WS de pantallas web (y uso de consultarResumenJornada en AvanzadaInicial.web)
 - **Motivo**: Evitar peticiones duplicadas de pestañas web ocultas sin crear sobre-logica
 - **Estado**: OK
+
+### [2026-12-17 13:02] — Agregar cierre/inicio de jornada en barra de acciones web
+- **Zonas afectadas**: useMutation jornada/alternar y barra Filtros
+- **Cambio realizado**: Agregados botones Finalizar/Iniciar jornada para isSuperUser junto a Nuevo servicio con fallback offline
+- **Motivo**: Permitir control de jornada desde web siguiendo flujo UX del selector
+- **Estado**: PASS
+
+### [2026-12-17 15:23] — Homologar vista web con estandar Inicial.web
+- **Zonas afectadas**: hayFiltrosActivos, Button Nuevo servicio, contenedor de filtros, memo
+- **Cambio realizado**: Extraido hayFiltrosActivos, agregado icon={Plus} en Nuevo servicio, alineado contenedor con items-end y envuelto export en memo
+- **Motivo**: Cumplir estandar Inicial.web
+- **Estado**: PASS
+
+### [2026-12-17 15:38] — Corregir alineacion de Codigo Postal en fila de filtros con items-start
+- **Zonas afectadas**: ServiciosInicialWeb filtros
+- **Cambio realizado**: Cambiado items-end por items-start en el contenedor de filtros
+- **Motivo**: Evitar que el contador 0/5 desplace el input hacia arriba
+- **Estado**: PASS
+
+### [2026-12-17 15:47] — Retirar icono de boton Nuevo servicio
+- **Zonas afectadas**: ServiciosInicialWeb
+- **Cambio realizado**: Eliminado icon={Plus} de Nuevo servicio
+- **Motivo**: Homologar botones de creacion web sin icono
+- **Estado**: PASS
+
+### [2026-12-18 13:03] — Renderizar tarjetas de servicios en WebCardGrid
+- **Zonas afectadas**: ServiciosInicialWeb
+- **Cambio realizado**: Envuelto listado y skeleton en WebCardGrid cols=3
+- **Motivo**: Adaptar 3.1 web a grilla responsive de tarjetas
+- **Estado**: PASS
+
+### [2026-12-18 13:46] — Migracion de WebCardGrid a CardGrid
+- **Zonas afectadas**: ServiciosInicialWeb
+- **Cambio realizado**: Reemplazado import y uso de WebCardGrid por CardGrid tras revertir unificacion 3.1.
+- **Motivo**: Compatibilidad con CardGrid en stage
+- **Estado**: PASS

@@ -13,3 +13,4 @@ bench/runs/
 tools/formal/jars/*.jar
 **/states/
 *_TTrace_*.tla
+*_TTrace_*.bin

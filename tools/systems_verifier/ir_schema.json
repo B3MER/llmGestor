@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SystemsVerifierIR",
+  "version": "1.1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_root",
+    "capabilities",
+    "screen_lifecycle",
+    "client_resilience",
+    "realtime_channels",
+    "mutations_and_locks",
+    "data_queries"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.1.0" },
+    "project_root": { "type": "string" },
+    "capabilities": {
+      "type": "object",
+      "required": ["has_frontend_lifecycle", "has_realtime_ws", "has_backend_orm"],
+      "properties": {
+        "has_frontend_lifecycle": { "type": "boolean" },
+        "has_realtime_ws": { "type": "boolean" },
+        "has_backend_orm": { "type": "boolean" }
+      }
+    },
+    "screen_lifecycle": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "view",
+          "declarative_queries",
+          "imperative_refetches",
+          "param_sync_effects",
+          "focus_guarded_listeners",
+          "offline_mutations",
+          "form_mutations"
+        ],
+        "properties": {
+          "view": { "type": "string" },
+          "declarative_queries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["resource_key", "enabled_on_focus", "param_deps", "uses_abort_signal", "key_covers_params"],
+              "properties": {
+                "resource_key": { "type": "string" },
+                "enabled_on_focus": { "type": "boolean" },
+                "stale_time_ms": { "type": ["integer", "null"] },
+                "param_deps": { "type": "array", "items": { "type": "string" } },
+                "uses_abort_signal": { "type": "boolean" },
+                "key_covers_params": { "type": "boolean" },
+                "line": { "type": "integer" }
+              }
+            }
+          },
+          "imperative_refetches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["resource_key", "trigger"],
+              "properties": {
+                "resource_key": { "type": "string" },
+                "trigger": { "type": "string" },
+                "line": { "type": "integer" }
+              }
+            }
+          },
+          "param_sync_effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["target_var", "line"],
+              "properties": {
+                "target_var": { "type": "string" },
+                "line": { "type": "integer" }
+              }
+            }
+          },
+          "focus_guarded_listeners": { "type": "boolean" },
+          "ws_listeners": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["event", "invalidates", "has_focus_guard"],
+              "properties": {
+                "event": { "type": "string" },
+                "invalidates": { "type": "array", "items": { "type": "string" } },
+                "has_focus_guard": { "type": "boolean" },
+                "line": { "type": "integer" }
+              }
+            }
+          },
+          "offline_mutations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["resource", "has_offline_fallback"],
+              "properties": {
+                "resource": { "type": "string" },
+                "has_offline_fallback": { "type": "boolean" },
+                "line": { "type": "integer" }
+              }
+            }
+          },
+          "form_mutations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["method", "uses_dirty_fields", "has_error_rollback"],
+              "properties": {
+                "method": { "type": "string" },
+                "uses_dirty_fields": { "type": "boolean" },
+                "has_error_rollback": { "type": "boolean" },
+                "line": { "type": "integer" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "client_resilience": {
+      "type": "object",
+      "required": ["has_http_refresh_interceptor", "single_flight_refresh", "ws_dedup_subscribe"],
+      "properties": {
+        "has_http_refresh_interceptor": { "type": "boolean" },
+        "single_flight_refresh": { "type": "boolean" },
+        "ws_dedup_subscribe": { "type": "boolean" }
+      }
+    },
+    "realtime_channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "event", "scope", "in_on_commit"],
+        "properties": {
+          "source": { "type": "string" },
+          "event": { "type": "string" },
+          "scope": { "type": "string", "enum": ["global", "scoped"] },
+          "in_on_commit": { "type": "boolean" },
+          "line": { "type": "integer" }
+        }
+      }
+    },
+    "mutations_and_locks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["handler", "uses_row_lock", "validates_version"],
+        "properties": {
+          "handler": { "type": "string" },
+          "uses_row_lock": { "type": "boolean" },
+          "validates_version": { "type": "boolean" },
+          "line": { "type": "integer" }
+        }
+      }
+    },
+    "data_queries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["endpoint", "has_pagination", "eager_relations"],
+        "properties": {
+          "endpoint": { "type": "string" },
+          "has_pagination": { "type": "boolean" },
+          "eager_relations": { "type": "array", "items": { "type": "string" } },
+          "uses_relations": { "type": "boolean" },
+          "is_aggregate_summary": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

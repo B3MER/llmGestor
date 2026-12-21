@@ -101,3 +101,15 @@
 - **Cambio realizado**: Se eliminaron variables, wrappers y constantes de un solo uso pasandolas inline
 - **Motivo**: Simplificacion sin afectar memoizacion ni logica de negocio
 - **Estado**: OK
+
+### [2026-12-15 14:13] — Fallback offline en handleSuccessSave
+- **Zonas afectadas**: handleSuccessSave
+- **Cambio realizado**: Agregado if (wsService.socket?.readyState !== 1) invalidando jornada-prueba y jornada-resumen
+- **Motivo**: Garantizar actualizacion de lista y resumen cuando el WS esta desconectado
+- **Estado**: PASS
+
+### [2026-12-18 13:40] — Unificacion movil y web 3.3
+- **Zonas afectadas**: IncidenciasInicial
+- **Cambio realizado**: Absorbida variante IncidenciasInicial.web.tsx con CardGrid, IncidenciasFiltros, Title y Pagination; eliminado .web.tsx.
+- **Motivo**: Eliminar duplicacion de codigo en 3.3 conservando FlatList movil
+- **Estado**: PASS

@@ -340,8 +340,7 @@
       "emits_scoped": true,
       "emitted_resources": [
         "jornada-comision",
-        "jornada-incidencia",
-        "jornada-incidencia-transporte"
+        "jornada-incidencia"
       ]
     },
     {
@@ -412,8 +411,7 @@
       "emits_scoped": true,
       "emitted_resources": [
         "jornada-vehiculo-ciudadano",
-        "jornada-incidencia",
-        "jornada-incidencia-transporte"
+        "jornada-incidencia"
       ]
     },
     {
@@ -424,8 +422,7 @@
       "emits_scoped": true,
       "emitted_resources": [
         "jornada-prueba",
-        "jornada-incidencia",
-        "jornada-incidencia-transporte"
+        "jornada-incidencia"
       ]
     },
     {
@@ -436,8 +433,7 @@
       "emits_scoped": true,
       "emitted_resources": [
         "jornada-remision",
-        "jornada-incidencia",
-        "jornada-incidencia-transporte"
+        "jornada-incidencia"
       ]
     },
     {
@@ -448,8 +444,7 @@
       "emits_scoped": true,
       "emitted_resources": [
         "jornada-ontario",
-        "jornada-incidencia",
-        "jornada-incidencia-transporte"
+        "jornada-incidencia"
       ]
     },
     {
@@ -460,8 +455,7 @@
       "emits_scoped": true,
       "emitted_resources": [
         "jornada-designado",
-        "jornada-incidencia",
-        "jornada-incidencia-transporte"
+        "jornada-incidencia"
       ]
     },
     {
@@ -502,33 +496,25 @@
         {
           "resource": "jornada-prueba",
           "invalidates": [
-            "jornada-incidencia-resumen",
-            "jornada-incidencia",
-            "jornada-incidencia-transporte"
+            "jornada-incidencia-resumen"
           ]
         },
         {
           "resource": "jornada-remision",
           "invalidates": [
-            "jornada-incidencia-resumen",
-            "jornada-incidencia",
-            "jornada-incidencia-transporte"
+            "jornada-incidencia-resumen"
           ]
         },
         {
           "resource": "jornada-ontario",
           "invalidates": [
-            "jornada-incidencia-resumen",
-            "jornada-incidencia",
-            "jornada-incidencia-transporte"
+            "jornada-incidencia-resumen"
           ]
         },
         {
           "resource": "jornada-designado",
           "invalidates": [
-            "jornada-incidencia-resumen",
-            "jornada-incidencia",
-            "jornada-incidencia-transporte"
+            "jornada-incidencia-resumen"
           ]
         },
         {
@@ -540,9 +526,7 @@
         {
           "resource": "jornada-vehiculo-ciudadano",
           "invalidates": [
-            "jornada-incidencia-resumen",
-            "jornada-incidencia",
-            "jornada-incidencia-transporte"
+            "jornada-incidencia-resumen"
           ]
         }
       ]
@@ -571,25 +555,7 @@
           ]
         },
         {
-          "resource": "jornada-prueba",
-          "invalidates": [
-            "jornada-resumen"
-          ]
-        },
-        {
-          "resource": "jornada-remision",
-          "invalidates": [
-            "jornada-resumen"
-          ]
-        },
-        {
-          "resource": "jornada-ontario",
-          "invalidates": [
-            "jornada-resumen"
-          ]
-        },
-        {
-          "resource": "jornada-designado",
+          "resource": "jornada-conductor",
           "invalidates": [
             "jornada-resumen"
           ]
@@ -784,11 +750,5 @@
       ]
     }
   ],
-  "offline_mutations": [
-    {
-      "view": "jornadas/puntoIncidencias/IncidenciasInicial.tsx",
-      "handler": "handleSuccessSave",
-      "has_offline_fallback": false
-    }
-  ]
+  "offline_mutations": []
 }

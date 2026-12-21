@@ -1,5 +1,6 @@
 import argparse
 import ast
+import json
 import os
 import shutil
 import subprocess
@@ -33,6 +34,36 @@ def find_ruff(abs_path):
     return None
 
 
+def find_project_root(abs_path, explicit_root=None):
+    if explicit_root and os.path.isdir(explicit_root):
+        return os.path.abspath(explicit_root)
+    markers = ("pyproject.toml", "ruff.toml", ".ruff.toml", "Pipfile", "setup.cfg", "setup.py", "manage.py", ".git")
+    cur = os.path.dirname(abs_path)
+    while cur and cur != os.path.dirname(cur):
+        if any(os.path.exists(os.path.join(cur, m)) for m in markers):
+            return cur
+        cur = os.path.dirname(cur)
+    return os.path.dirname(abs_path)
+
+
+def run_ruff_check(ruff_bin, abs_path, project_root):
+    res = subprocess.run([ruff_bin, "check", "--output-format", "json", abs_path], cwd=project_root, capture_output=True, text=True)
+    if not res.stdout.strip():
+        return []
+    try:
+        items = json.loads(res.stdout)
+    except json.JSONDecodeError:
+        return [{"line": 0, "message": res.stdout.strip()}]
+    return [
+        {
+            "line": (item.get("location") or {}).get("row", 0),
+            "code": item.get("code", ""),
+            "message": f"{item.get('code', '')} {item.get('message', '')}".strip(),
+        }
+        for item in items
+    ]
+
+
 def find_unused_imports(tree):
     imported = {}
     used = set()
@@ -58,7 +89,7 @@ def find_unused_imports(tree):
     ]
 
 
-def run_tool(file_path, mode="check"):
+def run_tool(file_path, mode="check", root=None):
     t0 = time.perf_counter()
     abs_path = os.path.abspath(file_path)
     if not os.path.exists(abs_path):
@@ -82,23 +113,30 @@ def run_tool(file_path, mode="check"):
 
     changed = False
     diagnostics = []
+    project_root = find_project_root(abs_path, root)
+    ruff_bin = find_ruff(abs_path) if mode in ("check", "fix") else None
 
-    if mode == "fix":
-        ruff_bin = find_ruff(abs_path)
+    if mode == "fix" and ruff_bin:
+        before_bytes = source.encode("utf-8")
+        subprocess.run([ruff_bin, "check", "--fix", abs_path], cwd=project_root, capture_output=True, text=True)
+        subprocess.run([ruff_bin, "format", abs_path], cwd=project_root, capture_output=True, text=True)
+        with open(abs_path, "rb") as f:
+            changed = f.read() != before_bytes
+        with open(abs_path, "r", encoding="utf-8") as f:
+            tree = ast.parse(f.read(), filename=abs_path)
+
+    if mode in ("check", "fix"):
         if ruff_bin:
-            before_bytes = source.encode("utf-8")
-            subprocess.run([ruff_bin, "check", "--select", "I", "--fix", abs_path], capture_output=True, text=True)
-            subprocess.run([ruff_bin, "format", abs_path], capture_output=True, text=True)
-            with open(abs_path, "rb") as f:
-                changed = f.read() != before_bytes
-            with open(abs_path, "r", encoding="utf-8") as f:
-                tree = ast.parse(f.read(), filename=abs_path)
-
-    if mode == "unused":
+            diagnostics = run_ruff_check(ruff_bin, abs_path, project_root)
+            status = "FAIL" if diagnostics else "PASS"
+        else:
+            diagnostics = [{"message": "ruff no encontrado en PATH ni entorno virtual"}]
+            status = "FLOOR_MISSING"
+    else:
         diagnostics = find_unused_imports(tree)
+        status = "PASS" if not diagnostics else "WARN"
 
     dt = int((time.perf_counter() - t0) * 1000)
-    status = "PASS" if not diagnostics else "WARN"
     return make_result(status, "python", file_path, "organizador_de_codigo", diagnostics=diagnostics, changed=changed, duration_ms=dt)
 
 
@@ -106,7 +144,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("file")
     parser.add_argument("--mode", choices=["check", "fix", "unused"], default="check")
+    parser.add_argument("--root", default=None)
     args = parser.parse_args()
-    res = run_tool(args.file, args.mode)
+    res = run_tool(args.file, args.mode, args.root)
     emit_json(res)
     sys.exit(1 if res["status"] in ("FAIL", "ERROR") else 0)

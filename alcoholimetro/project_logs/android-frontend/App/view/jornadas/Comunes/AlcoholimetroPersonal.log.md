@@ -29,3 +29,21 @@
 - **Cambio realizado**: Actualizado variant de Otro a chart-5
 - **Motivo**: Reservar variant secondary solo para Badge de punto
 - **Estado**: OK
+
+### [2026-12-18 13:03] — Adaptar estilos web h-full y hover:border-static en AlcoholimetroPersonal
+- **Zonas afectadas**: AlcoholimetroPersonal
+- **Cambio realizado**: Condicionado cardStyle y padding para web manteniendo mb-3 en movil
+- **Motivo**: Homologar tarjetas de personal en grilla web sin duplicar componente
+- **Estado**: PASS
+
+### [2026-12-18 13:16] — Estandarizar botones size=15 y colores en AlcoholimetroPersonal
+- **Zonas afectadas**: AlcoholimetroPersonal
+- **Cambio realizado**: Aplicado size=15, foreground/danger-foreground y leftVariant/rightVariant
+- **Motivo**: Homologar botones con Personal/Unidades
+- **Estado**: PASS
+
+### [2026-12-18 13:52] — Homologacion orden acciones editar/eliminar
+- **Zonas afectadas**: AlcoholimetroPersonal
+- **Cambio realizado**: Invertidos iLeft/onLeft (Pencil/neutral) e iRight/onRight (Trash2/danger) para homologar con Personal y Unidades.
+- **Motivo**: Estandarizacion UX de acciones en tarjetas 3.1-3.4
+- **Estado**: PASS

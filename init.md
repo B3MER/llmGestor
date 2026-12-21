@@ -82,6 +82,10 @@ Este documento es el **Harness Central y Despachador Universal** para gestionar 
      python3 ~/llmGestor/<nombre_proyecto>/scripts/log_recorder.py \
        "<ruta_archivo>" "<Titulo>" "<Zonas>" "<Cambio>" "<Motivo>" "0 errores, verificado."
      ```
+  8. Si se crearon o modificaron archivos dentro de `~/llmGestor` (logs, skills, contratos o herramientas), sincronizar `~/llmGestor` al cierre de la tarea:
+     ```bash
+     python3 ~/llmGestor/scripts/sync_gestor.py -m "<resumen_conciso>"
+     ```
 
 ---
 

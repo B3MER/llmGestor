@@ -11,3 +11,9 @@
 - **Cambio realizado**: Pasar resource y event como argumentos separados
 - **Motivo**: Alinear models con emitir_ws
 - **Estado**: ok
+
+### [2026-12-16 09:15] — Eliminar broadcast amplification y envolver on_commit en SystemSettings
+- **Zonas afectadas**: SystemSettings.save
+- **Cambio realizado**: Eliminada emision duplicada a comision_<id> y envuelto emitir_ws_global en transaction.on_commit
+- **Motivo**: Evitar N+1 broadcast y dirty read pre-commit
+- **Estado**: PASS

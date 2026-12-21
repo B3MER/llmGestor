@@ -47,3 +47,21 @@
 - **Cambio realizado**: Quitado el texto Ver detalle → del pie de la tarjeta
 - **Motivo**: Liberar esquina inferior derecha para botones de Card.web
 - **Estado**: OK
+
+### [2026-12-18 13:03] — Adaptar estilos web h-full y hover:border-static en AlcoholimetroServicioCard
+- **Zonas afectadas**: AlcoholimetroServicioCard
+- **Cambio realizado**: Condicionado cardStyle y padding para web manteniendo mb-3 en movil
+- **Motivo**: Homologar tarjetas de servicios en grilla web sin duplicar componente
+- **Estado**: PASS
+
+### [2026-12-18 13:16] — Estandarizar botones size=15/colores y quitar borde superior de personal asignado
+- **Zonas afectadas**: AlcoholimetroServicioCard
+- **Cambio realizado**: Aplicado size=15, foreground/danger-foreground, leftVariant/rightVariant y retirada linea border-t en totalPersonal
+- **Motivo**: Homologar botones con Personal/Unidades y limpiar separador duplicado
+- **Estado**: PASS
+
+### [2026-12-18 13:52] — Homologacion orden acciones editar/eliminar
+- **Zonas afectadas**: AlcoholimetroServicioCard
+- **Cambio realizado**: Invertidos iLeft/onLeft (Pencil/neutral) e iRight/onRight (Trash2/danger) para homologar con Personal y Unidades.
+- **Motivo**: Estandarizacion UX de acciones en tarjetas 3.1-3.4
+- **Estado**: PASS

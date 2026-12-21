@@ -11,3 +11,9 @@
 - **Cambio realizado**: Calcula apertura arriba o abajo según espacio en viewport
 - **Motivo**: Evitar que SelectInput y Comboboxes se corten al pie de pantalla
 - **Estado**: OK
+
+### [2026-12-17 15:26] — Soportar minDropdownWidth en computeDropdownPosition
+- **Zonas afectadas**: computeDropdownPosition
+- **Cambio realizado**: Agregado parametro minDropdownWidth respetando el ancho maximo de viewport
+- **Motivo**: Evitar dropdowns demasiado estrechos en filtros pequeños
+- **Estado**: PASS

@@ -35,3 +35,9 @@
 - **Cambio realizado**: Remover wsConnect, wsDisconnect, wsOn, wsOff, wsOnResource, wsOnReconnectSync, wsSend, wsSubscribe, wsUnsubscribe
 - **Motivo**: Limpiar codigo muerto
 - **Estado**: ok
+
+### [2026-12-15 14:13] — Deduplicacion de IDs en subscribe
+- **Zonas afectadas**: wsService.subscribe
+- **Cambio realizado**: Filtrar nuevosIds contra setActual para enviar solo faltantes
+- **Motivo**: Evitar reenvio de suscripciones duplicadas en refetches
+- **Estado**: PASS

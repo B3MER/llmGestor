@@ -23,3 +23,9 @@
 - **Cambio realizado**: Se eliminaron imports/props sin uso y se pasaron inline variables y wrappers de un solo uso
 - **Motivo**: Simplificacion sin afectar memoizacion ni API publica
 - **Estado**: OK
+
+### [2026-12-18 13:40] — Guard web-only en Pagination
+- **Zonas afectadas**: Pagination
+- **Cambio realizado**: Retorna null cuando Platform.OS !== 'web' respetando orden de hooks.
+- **Motivo**: Evitar condicionales repetidos en vistas unificadas
+- **Estado**: PASS

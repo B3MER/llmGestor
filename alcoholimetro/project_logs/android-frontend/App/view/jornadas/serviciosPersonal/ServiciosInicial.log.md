@@ -83,3 +83,15 @@
 - **Cambio realizado**: Se agregaron guard clauses para cargandoJornadas, cargandoComisiones y jornadaIdActual antes de conectar
 - **Motivo**: Evitar conexión prematura al canal 0 y reconexión inmediata al canal real
 - **Estado**: PASS
+
+### [2026-12-16 09:15] — Eliminar double-fetch on focus en useFocusEffect
+- **Zonas afectadas**: useFocusEffect
+- **Cambio realizado**: Eliminadas llamadas redundantes refetchQueries sobre jornada-comision y jornada-personal manteniendo subscribe/unsubscribe
+- **Motivo**: Evitar 2x GET al regresar de 3.2 a 3.1 cuando useQuery ya usa enabled: isFocused
+- **Estado**: PASS
+
+### [2026-12-18 13:40] — Unificacion movil y web 3.1
+- **Zonas afectadas**: ServiciosInicial
+- **Cambio realizado**: Absorbida variante ServiciosInicial.web.tsx con CardGrid, ServiciosFiltros, Title y Pagination; eliminado .web.tsx.
+- **Motivo**: Eliminar duplicacion de codigo en 3.1 conservando FlatList movil
+- **Estado**: PASS

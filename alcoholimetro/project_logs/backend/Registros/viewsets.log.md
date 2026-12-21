@@ -215,3 +215,51 @@
 - **Cambio realizado**: Usar perform_destroy para heredar lock y transaccion de MixinViewset.destroy
 - **Motivo**: Eliminar transaction.atomic y select_for_update duplicados
 - **Estado**: ok
+
+### [2026-12-15 14:25] — Eliminar emision WS duplicada comision y global_broadcast
+- **Zonas afectadas**: AlcJornadaViewSet y AlcUbicacionComisionViewSet
+- **Cambio realizado**: Eliminada emision a comision_<id> cuando ya se emite emitir_ws_global y removida doble emision jornada-incidencia-transporte en reubicacion
+- **Motivo**: Evitar rafagas N+1 en supervisores web y fanout 2x
+- **Estado**: PASS
+
+### [2026-12-16 07:43] — Limpieza ruff F841 C401 I001
+- **Zonas afectadas**: perform_destroy y AlcJornadaResumenViewSet
+- **Cambio realizado**: Eliminada variable sin uso jornada_id, convertidos generadores set() a set comprehensions y ordenados imports con ruff
+- **Motivo**: Pasar validacion estricta de ruff en gatekeeper
+- **Estado**: PASS
+
+### [2026-12-16 09:15] — Post-commit WS en AlcUbicacionComisionViewSet y row lock en activar_tecnico
+- **Zonas afectadas**: PersonalViewSet.activar_tecnico y AlcUbicacionComisionViewSet
+- **Cambio realizado**: Envueltas emisiones WS en transaction.on_commit y agregado transaction.atomic + select_for_update en activar_tecnico
+- **Motivo**: Eliminar pre_commit_ws_race y race condition en creacion de tecnico
+- **Estado**: PASS
+
+### [2026-12-17 15:51] — Agregar endpoint resumen en VehiculoViewSet
+- **Zonas afectadas**: VehiculoViewSet.resumen
+- **Cambio realizado**: Agregado @action GET /unidad/resumen/ con aggregate(total, activas, inactivas) sobre queryset filtrado
+- **Motivo**: Proveer totales reales del filtro en 1 consulta SQL agregada
+- **Estado**: PASS
+
+### [2026-12-18 07:51] — Agregar endpoint resumen en PersonalViewSet
+- **Zonas afectadas**: PersonalViewSet.resumen
+- **Cambio realizado**: Agregado @action GET /personal/resumen/ con aggregate(total, activos, inactivos) sobre queryset filtrado
+- **Motivo**: Proveer totales reales del filtro en 1 consulta SQL agregada
+- **Estado**: PASS
+
+### [2026-12-18 08:18] — Inyectar actives e inactives en list() de PersonalViewSet y VehiculoViewSet
+- **Zonas afectadas**: _adjuntar_conteos_estado, PersonalViewSet.list, VehiculoViewSet.list
+- **Cambio realizado**: Reemplazados @action resumen por override de list() reutilizando super().list() y agregando actives/inactives en response.data
+- **Motivo**: Evitar peticion HTTP multiple manteniendo 1 sola consulta agregada O(1)
+- **Estado**: PASS
+
+### [2026-12-18 08:27] — Consumir con_conteo_activo desde Helpers.mixinsDJRF
+- **Zonas afectadas**: PersonalViewSet.list, VehiculoViewSet.list
+- **Cambio realizado**: Reemplazado _adjuntar_conteos_estado local por import de con_conteo_activo
+- **Motivo**: Centralizar helper reutilizable en Helpers.mixinsDJRF
+- **Estado**: PASS
+
+### [2026-12-18 10:23] — Prefetch media en VehiculoViewSet
+- **Zonas afectadas**: VehiculoViewSet.get_queryset
+- **Cambio realizado**: Agregado .prefetch_related('media') para evitar N+1 al serializar listado
+- **Motivo**: Evitar consultas N+1 al incluir media en VehiculoSerializerL
+- **Estado**: PASS

@@ -53,3 +53,9 @@
 - **Cambio realizado**: Listener onResource jornada-comision cuando formPuntoVisible esta abierto
 - **Motivo**: Sincronizar formulario del lapiz en header ante cambios remotos
 - **Estado**: 0 errores
+
+### [2026-12-15 14:13] — Guard useIsFocused en listener WS
+- **Zonas afectadas**: useEffect listener jornada-comision
+- **Cambio realizado**: Agregado guard !isFocused con useIsFocused
+- **Motivo**: Evitar refetches innecesarios cuando la pantalla no tiene foco
+- **Estado**: PASS

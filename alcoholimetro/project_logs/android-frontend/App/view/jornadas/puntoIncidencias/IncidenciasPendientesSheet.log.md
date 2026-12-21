@@ -23,3 +23,9 @@
 - **Cambio realizado**: SeparadorLista y Empty a nivel de modulo; renderItem y keyExtractor con useCallback
 - **Motivo**: Evitar desmontaje/remontaje de separadores, Empty y filas en celulares de bajos recursos
 - **Estado**: OK
+
+### [2026-12-18 13:52] — Homologacion orden acciones editar/eliminar
+- **Zonas afectadas**: IncidenciasPendientesSheet
+- **Cambio realizado**: Invertidos iLeft/onLeft (Pencil/size 15/foreground/neutral) e iRight/onRight (Trash2/size 15/danger-foreground/danger).
+- **Motivo**: Estandarizacion UX de acciones en tarjetas 3.1-3.4
+- **Estado**: PASS

@@ -17,3 +17,9 @@
 - **Cambio realizado**: Se eliminaron imports/props sin uso y se pasaron inline variables y wrappers de un solo uso
 - **Motivo**: Simplificacion sin afectar memoizacion ni API publica
 - **Estado**: OK
+
+### [2026-12-17 15:36] — Homologar botones de footer del Sheet web con size=sm y h-[38px]
+- **Zonas afectadas**: SheetWeb footer
+- **Cambio realizado**: Ajustados botones Cancelar y Enviar a size=sm, h-[38px], rounded-md y px-4
+- **Motivo**: Igualar altura y tipografia con botones primarios de accion web
+- **Estado**: PASS

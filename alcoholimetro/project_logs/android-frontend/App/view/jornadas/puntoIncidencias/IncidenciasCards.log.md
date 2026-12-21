@@ -83,3 +83,21 @@
 - **Cambio realizado**: Se eliminaron variables, wrappers y constantes de un solo uso pasandolas inline
 - **Motivo**: Simplificacion sin afectar memoizacion ni logica de negocio
 - **Estado**: OK
+
+### [2026-12-18 13:03] — Adaptar estilos web h-full y hover:border-static en IncidenciaCard
+- **Zonas afectadas**: IncidenciaCard
+- **Cambio realizado**: Condicionado cardStyle y padding para web manteniendo mb-3 en movil
+- **Motivo**: Homologar tarjetas de incidencias en grilla web sin duplicar componente
+- **Estado**: PASS
+
+### [2026-12-18 13:16] — Estandarizar botones size=15 y colores en IncidenciaCard
+- **Zonas afectadas**: IncidenciaCard
+- **Cambio realizado**: Aplicado size=15, foreground/danger-foreground y leftVariant/rightVariant
+- **Motivo**: Homologar botones con Personal/Unidades
+- **Estado**: PASS
+
+### [2026-12-18 13:52] — Homologacion orden acciones editar/eliminar
+- **Zonas afectadas**: IncidenciaCard
+- **Cambio realizado**: Invertidos iLeft/onLeft (Pencil/neutral) e iRight/onRight (Trash2/danger) para homologar con Personal y Unidades.
+- **Motivo**: Estandarizacion UX de acciones en tarjetas 3.1-3.4
+- **Estado**: PASS

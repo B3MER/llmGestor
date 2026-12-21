@@ -59,3 +59,9 @@
 - **Cambio realizado**: Se eliminaron variables, wrappers y constantes de un solo uso pasandolas inline
 - **Motivo**: Simplificacion sin afectar memoizacion ni logica de negocio
 - **Estado**: OK
+
+### [2026-12-18 13:40] — Unificacion movil y web 3.2
+- **Zonas afectadas**: GestionInicial
+- **Cambio realizado**: Absorbida variante GestionInicial.web.tsx con CardGrid, GestionFiltros, Title y Pagination; eliminado .web.tsx.
+- **Motivo**: Eliminar duplicacion de codigo en 3.2 conservando FlatList movil
+- **Estado**: PASS

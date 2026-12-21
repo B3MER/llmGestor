@@ -59,3 +59,9 @@
 - **Cambio realizado**: SeparadorLista y Empty a nivel de modulo; renderItem y keyExtractor con useCallback
 - **Motivo**: Evitar desmontaje/remontaje de separadores, Empty y filas en celulares de bajos recursos
 - **Estado**: OK
+
+### [2026-12-17 13:02] — Quitar cierre/inicio de jornada en movil
+- **Zonas afectadas**: ServiciosHeader
+- **Cambio realizado**: Eliminada mutacion jornada/alternar y botones Finalizar/Iniciar en movil manteniendo selector h-12
+- **Motivo**: Restringir cierre/apertura de jornada a la vista web
+- **Estado**: PASS

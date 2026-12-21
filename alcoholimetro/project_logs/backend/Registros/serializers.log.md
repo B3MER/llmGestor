@@ -119,3 +119,9 @@
 - **Cambio realizado**: Sustitución de StringRelatedField por SerializerO correspondientes en todas las relaciones de lectura y definición de PersonalSerializerO y VehiculoSerializerO
 - **Motivo**: Eliminación de fallbacks y recuperación de IDs canónicos para el frontend
 - **Estado**: ESTABLE
+
+### [2026-12-18 10:23] — Serializar media en VehiculoSerializerL
+- **Zonas afectadas**: VehiculoSerializerL
+- **Cambio realizado**: Agregado MediaSerializerMixinR y campo media en list de unidades
+- **Motivo**: Mostrar fotografia de la unidad desde el listado sin peticiones extra
+- **Estado**: PASS

@@ -47,3 +47,9 @@
 - **Cambio realizado**: Se eliminaron imports/props sin uso y se pasaron inline variables y wrappers de un solo uso
 - **Motivo**: Simplificacion sin afectar memoizacion ni API publica
 - **Estado**: OK
+
+### [2026-12-17 15:47] — Migrar SelectInputWeb a WebDropdownPortal KISS
+- **Zonas afectadas**: SelectInputWeb
+- **Cambio realizado**: Reemplazado Modal bloqueante y OptionRow duplicado por WebDropdownPortal y DropdownOptionRow con toggle en click
+- **Motivo**: Cambiar entre dropdowns en 1 click y reducir codigo duplicado
+- **Estado**: PASS

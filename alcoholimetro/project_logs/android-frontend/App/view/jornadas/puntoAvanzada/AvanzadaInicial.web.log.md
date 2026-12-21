@@ -77,3 +77,15 @@
 - **Cambio realizado**: Se agrego if (!isFocused) return en listeners WS de pantallas web (y uso de consultarResumenJornada en AvanzadaInicial.web)
 - **Motivo**: Evitar peticiones duplicadas de pestañas web ocultas sin crear sobre-logica
 - **Estado**: OK
+
+### [2026-12-15 14:13] — Deduplicacion de listeners WS y cobertura de conductor
+- **Zonas afectadas**: useEffect listeners WS
+- **Cambio realizado**: Eliminados unsubPrueba/Remision/Ontario/Designado y agregado unsubConductor
+- **Motivo**: Evitar rafagas multiples de GET jornada-resumen y cubrir cambios de conductor
+- **Estado**: PASS
+
+### [2026-12-17 15:23] — Homologar vista web con estandar Inicial.web
+- **Zonas afectadas**: hayFiltrosActivos, contenedor de filtros, memo
+- **Cambio realizado**: Extraido hayFiltrosActivos, alineado contenedor con items-end y envuelto export en memo
+- **Motivo**: Cumplir estandar Inicial.web
+- **Estado**: PASS

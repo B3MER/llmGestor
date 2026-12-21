@@ -65,3 +65,9 @@
 - **Cambio realizado**: Aplicar select_for_update sobre instance.__class__ dentro de transaction.atomic
 - **Motivo**: Centralizar lock pesimista en soft delete para todos los ViewSets
 - **Estado**: ok
+
+### [2026-12-18 08:27] — Agregar helper reutilizable con_conteo_activo
+- **Zonas afectadas**: con_conteo_activo
+- **Cambio realizado**: Agregada funcion independiente con_conteo_activo(viewset, response) sin acoplarla a MixinViewset ni TemplateViewset
+- **Motivo**: Permitir reutilizar conteo de activos/inactivos por demanda en cualquier modulo
+- **Estado**: PASS
