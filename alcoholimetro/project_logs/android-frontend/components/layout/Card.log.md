@@ -47,3 +47,9 @@
 - **Cambio realizado**: Aplicado flex-1 justify-between solo cuando hasWebFooter es true, agregado leftVariant y ocultados botones web cuando editingBy esta activo
 - **Motivo**: Evitar colapso vertical en Android y estandarizar variantes de botones
 - **Estado**: PASS
+
+### [2026-12-21 11:12] — UX P0: tokens operativos en Card
+- **Zonas afectadas**: Card
+- **Cambio realizado**: Reemplazados rose/emerald/white/bg-primary por decline/agree/static/static-foreground.
+- **Motivo**: Separacion de tokens sistema vs operacion
+- **Estado**: PASS

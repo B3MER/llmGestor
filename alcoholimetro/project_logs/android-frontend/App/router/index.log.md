@@ -23,3 +23,9 @@
 - **Cambio realizado**: Eliminada logica inline de actualizacion y actualizado import a App/view/system/Login
 - **Motivo**: Limpiar router y reorganizar vistas de sistema
 - **Estado**: PASS
+
+### [2026-12-21 11:12] — UX P0: spinner con token primary
+- **Zonas afectadas**: SystemSettingsGuard
+- **Cambio realizado**: Reemplazado #3b82f6 por rawColors.light.primary.
+- **Motivo**: Eliminar colores hardcoded fuera de tokens
+- **Estado**: PASS

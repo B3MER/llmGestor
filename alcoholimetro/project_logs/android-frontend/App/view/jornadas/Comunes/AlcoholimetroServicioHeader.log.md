@@ -59,3 +59,9 @@
 - **Cambio realizado**: Agregado guard !isFocused con useIsFocused
 - **Motivo**: Evitar refetches innecesarios cuando la pantalla no tiene foco
 - **Estado**: PASS
+
+### [2026-12-21 11:12] — UX P0: zona tactil en header operativo
+- **Zonas afectadas**: AlcoholimetroServicioHeader
+- **Cambio realizado**: Ampliados botones Replace/Pencil de h-7 w-7 a h-9 w-9 (icon 15px).
+- **Motivo**: Mejorar ergonomia tactil en campo
+- **Estado**: PASS

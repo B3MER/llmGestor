@@ -11,3 +11,9 @@
 - **Cambio realizado**: Se eliminaron imports/props sin uso y se pasaron inline variables y wrappers de un solo uso
 - **Motivo**: Simplificacion sin afectar memoizacion ni API publica
 - **Estado**: OK
+
+### [2026-12-21 11:12] — UX P0: primario institucional en Button
+- **Zonas afectadas**: Button
+- **Cambio realizado**: Cambiado fallback de bg-secondary a bg-primary para acciones primarias del sistema.
+- **Motivo**: Separacion de tokens sistema vs operacion
+- **Estado**: PASS
