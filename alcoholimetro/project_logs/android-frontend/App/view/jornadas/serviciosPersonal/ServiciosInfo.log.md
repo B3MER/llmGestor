@@ -17,3 +17,9 @@
 - **Cambio realizado**: Envuelto AlcoholimetroPersonal en WebCardGrid cols=2 cuando Platform.OS === 'web'
 - **Motivo**: Evitar tarjetas gigantes de 1 columna en detalle web de 3.1
 - **Estado**: PASS
+
+### [2026-12-21 11:19] — UX P2: preservar borde dia/noche
+- **Zonas afectadas**: ServiciosInfo
+- **Cambio realizado**: Retirado border-l-static que sobreescribia el borde semantico de AlcoholimetroServicio.
+- **Motivo**: Consistencia de turno en detalle
+- **Estado**: PASS

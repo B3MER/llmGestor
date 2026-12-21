@@ -41,3 +41,9 @@
 - **Cambio realizado**: Se eliminaron variables, wrappers y constantes de un solo uso pasandolas inline
 - **Motivo**: Simplificacion sin afectar memoizacion ni logica de negocio
 - **Estado**: OK
+
+### [2026-12-21 11:19] — UX P2: min-w-0 en nombreConductor
+- **Zonas afectadas**: IncidenciasInfo
+- **Cambio realizado**: Agregado min-w-0 al contenedor flex-1 del nombre.
+- **Motivo**: Garantizar wrap en web
+- **Estado**: PASS

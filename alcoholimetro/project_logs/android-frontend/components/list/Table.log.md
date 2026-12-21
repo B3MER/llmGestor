@@ -17,3 +17,9 @@
 - **Cambio realizado**: Se eliminaron imports/props sin uso y se pasaron inline variables y wrappers de un solo uso
 - **Motivo**: Simplificacion sin afectar memoizacion ni API publica
 - **Estado**: OK
+
+### [2026-12-21 11:19] — UX P1: titulo de tabla a 2 lineas
+- **Zonas afectadas**: Table
+- **Cambio realizado**: Ampliado title de 1 a 2 lineas.
+- **Motivo**: Evitar cortes en titulos largos de TransporteTable en 360px
+- **Estado**: PASS

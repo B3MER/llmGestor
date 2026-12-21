@@ -71,3 +71,9 @@
 - **Cambio realizado**: Invertidos iLeft/onLeft (Pencil/neutral) e iRight/onRight (Trash2/danger) para homologar con Personal y Unidades.
 - **Motivo**: Estandarizacion UX de acciones en tarjetas 3.1-3.4
 - **Estado**: PASS
+
+### [2026-12-21 11:19] — UX P0: wrap completo en ApoyoCard
+- **Zonas afectadas**: ApoyoCard
+- **Cambio realizado**: Eliminado truncado en metaRows y ampliado tituloPersonal a 3 lineas al no existir Sheet.
+- **Motivo**: Evitar perdida de adscripcion y vehiculo en campo
+- **Estado**: PASS

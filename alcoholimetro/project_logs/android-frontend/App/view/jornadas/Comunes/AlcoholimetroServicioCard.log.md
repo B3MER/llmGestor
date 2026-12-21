@@ -65,3 +65,9 @@
 - **Cambio realizado**: Invertidos iLeft/onLeft (Pencil/neutral) e iRight/onRight (Trash2/danger) para homologar con Personal y Unidades.
 - **Motivo**: Estandarizacion UX de acciones en tarjetas 3.1-3.4
 - **Estado**: PASS
+
+### [2026-12-21 11:19] — UX P1: colonia a 2 lineas
+- **Zonas afectadas**: AlcoholimetroServicioCard
+- **Cambio realizado**: Ampliado textoUbicacion de 1 a 2 lineas.
+- **Motivo**: Distinguir colonias largas desde lista
+- **Estado**: PASS

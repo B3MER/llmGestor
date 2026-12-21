@@ -29,3 +29,9 @@
 - **Cambio realizado**: Invertidos iLeft/onLeft (Pencil/size 15/foreground/neutral) e iRight/onRight (Trash2/size 15/danger-foreground/danger).
 - **Motivo**: Estandarizacion UX de acciones en tarjetas 3.1-3.4
 - **Estado**: PASS
+
+### [2026-12-21 11:19] — UX P0: wrap completo en pendientes
+- **Zonas afectadas**: IncidenciasPendientesSheet
+- **Cambio realizado**: Eliminado numberOfLines=2 en descripcion de pendientes.
+- **Motivo**: Evitar cortes en nombres/vehiculos sin Sheet secundario
+- **Estado**: PASS
