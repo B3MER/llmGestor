@@ -5,3 +5,9 @@
 - **Cambio realizado**: Absorbida variante Home.web.tsx usando Platform.OS === 'web' y useWindowDimensions; eliminado Home.web.tsx.
 - **Motivo**: Eliminar duplicacion de vistas Home
 - **Estado**: PASS
+
+### [2026-12-21 10:26] — Ilustracion oficial Alcoholimetro en Home
+- **Zonas afectadas**: WelcomeScreen
+- **Cambio realizado**: Actualizada imagen de Home a alcoholimetro-home.png (oficial con chaleco verde limon aplicando prueba en vehiculo) y regenerado iconbase.png / mipmaps.
+- **Motivo**: Identidad visual propia del programa Conduce Sin Alcohol
+- **Estado**: PASS
