@@ -131,3 +131,9 @@
 - **Cambio realizado**: Reemplazado import y uso de WebCardGrid por CardGrid tras revertir unificacion 3.1.
 - **Motivo**: Compatibilidad con CardGrid en stage
 - **Estado**: PASS
+
+### [2026-12-21 12:10] — Bloquear creacion y edicion en jornada finalizada para no superusuarios
+- **Zonas afectadas**: handleEditComision, Nuevo servicio
+- **Cambio realizado**: Validar jornadaSeleccionada.jornada_activa antes de abrir modal
+- **Motivo**: Evitar 400 Bad Request al intentar editar puntos en jornadas cerradas
+- **Estado**: ok
