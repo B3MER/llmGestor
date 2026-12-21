@@ -11,3 +11,9 @@
 - **Cambio realizado**: Centralizar builders completos (placa, telefono, CURP, RFC, rangos, texto) para evitar .refine repetidos
 - **Motivo**: Eliminar verbosidad en schemas
 - **Estado**: ok
+
+### [2026-12-21 12:27] — Refactorizacion KISS y DRY en validators.ts
+- **Zonas afectadas**: textoOpcionalPorRegex, textoRequeridoPorRegex
+- **Cambio realizado**: Unificar validaciones por regex en dos helpers base y reducir superficie exportada en index.ts
+- **Motivo**: Aplicar KISS y DRY
+- **Estado**: ok
