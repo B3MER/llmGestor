@@ -5,3 +5,9 @@
 - **Cambio realizado**: Centralizar regex y validadores para eliminar envios de valores invalidos
 - **Motivo**: Evitar divergencia de validaciones entre frontend y backend
 - **Estado**: ok
+
+### [2026-12-21 12:23] — Consolidacion de builders Zod en validators.ts
+- **Zonas afectadas**: App/helpers/validators.ts
+- **Cambio realizado**: Centralizar builders completos (placa, telefono, CURP, RFC, rangos, texto) para evitar .refine repetidos
+- **Motivo**: Eliminar verbosidad en schemas
+- **Estado**: ok
