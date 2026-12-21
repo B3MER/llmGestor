@@ -35,3 +35,9 @@
 - **Cambio realizado**: Agregado transaction.on_commit en emitir_ws de create/update/destroy
 - **Motivo**: Evitar pre-commit WS race cuando el ViewSet usa transaction.atomic
 - **Estado**: PASS
+
+### [2026-12-21 12:48] — Blindaje WS con JWT, Redis y heartbeat
+- **Zonas afectadas**: WSConsumer, JWTAuthMiddleware, _guardar_editing_redis
+- **Cambio realizado**: Autenticacion JWT, autorizacion por canal, presencia en Redis con TTL, logging y ping/pong
+- **Motivo**: Escalar a multi-proceso y redes moviles inestables
+- **Estado**: ok

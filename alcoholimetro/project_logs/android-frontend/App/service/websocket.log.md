@@ -41,3 +41,9 @@
 - **Cambio realizado**: Filtrar nuevosIds contra setActual para enviar solo faltantes
 - **Motivo**: Evitar reenvio de suscripciones duplicadas en refetches
 - **Estado**: PASS
+
+### [2026-12-21 12:48] — Resiliencia WS movil: heartbeat, backoff y refresh de token
+- **Zonas afectadas**: WebSocketClient
+- **Cambio realizado**: Agregar ping/pong, backoff exponencial con jitter, refresh en 4401 y server_ts para sync_since
+- **Motivo**: Evitar sockets colgados y tokens expirados
+- **Estado**: ok
