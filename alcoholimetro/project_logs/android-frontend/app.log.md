@@ -17,3 +17,9 @@
 - **Cambio realizado**: Configurado splash con logo-cdmx-blanco.png y fondo Guinda #9F2241 conservando iconbase.png como icono.
 - **Motivo**: Homologar icono y splash con identidad oficial
 - **Estado**: PASS
+
+### [2026-12-21 10:05] — Nombre e icono nativo Alcoholimetro
+- **Zonas afectadas**: app.json, strings.xml, mipmap-*
+- **Cambio realizado**: Actualizado nombre de app a Alcoholimetro y regenerados mipmaps nativos desde iconbase.png.
+- **Motivo**: Corregir icono placeholder y nombre de aplicacion en Android
+- **Estado**: PASS
