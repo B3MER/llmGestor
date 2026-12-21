@@ -11,3 +11,9 @@
 - **Cambio realizado**: Apunta icon, adaptiveIcon.foregroundImage, favicon y splash.image a iconbase.png
 - **Motivo**: Usar logo oficial Conduce sin Alcohol sin fondo como iconbase
 - **Estado**: Completado
+
+### [2026-12-21 09:57] — Configuracion splash institucional CDMX
+- **Zonas afectadas**: splash
+- **Cambio realizado**: Configurado splash con logo-cdmx-blanco.png y fondo Guinda #9F2241 conservando iconbase.png como icono.
+- **Motivo**: Homologar icono y splash con identidad oficial
+- **Estado**: PASS
