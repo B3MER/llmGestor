@@ -17,3 +17,9 @@
 - **Cambio realizado**: Eliminada emision duplicada a comision_<id> y envuelto emitir_ws_global en transaction.on_commit
 - **Motivo**: Evitar N+1 broadcast y dirty read pre-commit
 - **Estado**: PASS
+
+### [2026-12-23 12:23] — Bloques 1, 2, 3, 5 y 7 implementados
+- **Zonas afectadas**: Helpers/, Media/, Usuarios/, Registros/, core/, docker-compose, Caddyfile, android-frontend
+- **Cambio realizado**: Implementacion integral de seguridad, sesiones JWT, media privada, soft-delete parcial y versionado optimista
+- **Motivo**: Correccion pre-lanzamiento aprobada (chile)
+- **Estado**: ok
