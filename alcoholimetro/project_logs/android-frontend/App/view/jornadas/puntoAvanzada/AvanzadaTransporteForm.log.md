@@ -41,3 +41,9 @@
 - **Cambio realizado**: Agregada prop comisionId: number | null y pasada a useEditingPresence
 - **Motivo**: Habilitar bloqueo/aviso de edicion concurrente entre usuarios
 - **Estado**: PASS
+
+### [2026-12-25 10:48] — Agregar selector de tipo_transporte y migrar a ApiResource
+- **Zonas afectadas**: AvanzadaTransporteForm
+- **Cambio realizado**: Agregado SelectInput tipo_transporte (tipo_uso_vehiculo), disabled en edicion, migrado a apiRegistros/apiCatalogos
+- **Motivo**: Permitir crear desglose de transporte cumpliendo esquema Zod
+- **Estado**: tsc --noEmit 0 errores.
