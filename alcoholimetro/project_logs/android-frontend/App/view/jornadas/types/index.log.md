@@ -95,3 +95,9 @@
 - **Cambio realizado**: Eliminación de UseRegistroMutationOptions y useRegistroMutation manteniendo types puro y libre de lógica de mutaciones
 - **Motivo**: Desacoplamiento canónico
 - **Estado**: ESTABLE
+
+### [2026-12-25 07:24] — Pase quirurgico POO KISS DRY sin fallbacks
+- **Zonas afectadas**: Servicios, queries, mutaciones y tipado estricto
+- **Cambio realizado**: Migrado a ApiResource/ApiGateway/RealtimeClient con AbortSignal, eliminado useRefreshControl/obtenerIdO/obtenerDescripcionO/casts as/any y fallbacks ciegos
+- **Motivo**: Homologacion final pre-produccion POO + KISS + Zero Fallbacks
+- **Estado**: 0 errores tsc --noEmit, verificado.
