@@ -84,6 +84,7 @@
 - **Motivo**: Evitar conexión prematura al canal 0 y reconexión inmediata al canal real
 - **Estado**: PASS
 
+<<<<<<< Updated upstream
 ### [2026-12-16 09:15] — Eliminar double-fetch on focus en useFocusEffect
 - **Zonas afectadas**: useFocusEffect
 - **Cambio realizado**: Eliminadas llamadas redundantes refetchQueries sobre jornada-comision y jornada-personal manteniendo subscribe/unsubscribe
@@ -101,3 +102,10 @@
 - **Cambio realizado**: Migrado a ApiResource/ApiGateway/RealtimeClient con AbortSignal, eliminado useRefreshControl/obtenerIdO/obtenerDescripcionO/casts as/any y fallbacks ciegos
 - **Motivo**: Homologacion final pre-produccion POO + KISS + Zero Fallbacks
 - **Estado**: 0 errores tsc --noEmit, verificado.
+=======
+### [2026-12-18 21:06] — Estandarizado formatoComision en alerta de eliminacion
+- **Zonas afectadas**: alertaBasica
+- **Cambio realizado**: Reemplazada concatenacion manual por formatoComision(comision)
+- **Motivo**: Estandarizar formato de comision en una sola linea
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

@@ -36,6 +36,7 @@
 - **Motivo**: Limpiar codigo muerto
 - **Estado**: ok
 
+<<<<<<< Updated upstream
 ### [2026-12-15 14:13] — Deduplicacion de IDs en subscribe
 - **Zonas afectadas**: wsService.subscribe
 - **Cambio realizado**: Filtrar nuevosIds contra setActual para enviar solo faltantes
@@ -47,3 +48,10 @@
 - **Cambio realizado**: Agregar ping/pong, backoff exponencial con jitter, refresh en 4401 y server_ts para sync_since
 - **Motivo**: Evitar sockets colgados y tokens expirados
 - **Estado**: ok
+=======
+### [2026-12-18 22:54] — WS URL dinamica desde useServerConfigStore
+- **Zonas afectadas**: getWsBaseUrl
+- **Cambio realizado**: Leida URL activa desde useServerConfigStore
+- **Motivo**: Reconectar WebSocket al cambiar servidor de pruebas
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

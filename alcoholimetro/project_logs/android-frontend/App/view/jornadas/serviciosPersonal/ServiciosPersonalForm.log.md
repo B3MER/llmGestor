@@ -77,3 +77,9 @@
 - **Cambio realizado**: Uso directo de descripcion en resultadosPersonal y resultadosUnidad conforme a OptionItem
 - **Motivo**: Homologación de contratos
 - **Estado**: ESTABLE
+
+### [2026-12-18 21:06] — Estandarizado formatoComision en encabezado
+- **Zonas afectadas**: Encabezado Servicio
+- **Cambio realizado**: Reemplazada concatenacion manual por formatoComision(comision)
+- **Motivo**: Estandarizar formato de comision en una sola linea
+- **Estado**: 0 errores, verificado.

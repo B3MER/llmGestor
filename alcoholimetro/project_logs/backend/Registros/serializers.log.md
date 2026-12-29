@@ -120,8 +120,34 @@
 - **Motivo**: Eliminación de fallbacks y recuperación de IDs canónicos para el frontend
 - **Estado**: ESTABLE
 
+<<<<<<< Updated upstream
 ### [2026-12-18 10:23] — Serializar media en VehiculoSerializerL
 - **Zonas afectadas**: VehiculoSerializerL
 - **Cambio realizado**: Agregado MediaSerializerMixinR y campo media en list de unidades
 - **Motivo**: Mostrar fotografia de la unidad desde el listado sin peticiones extra
 - **Estado**: PASS
+=======
+### [2026-12-18 21:51] — Comision y ticket_numero en list de conductor y vehiculo
+- **Zonas afectadas**: AlcConductorSerializerO, AlcVehiculoCiudadanoSerializerO
+- **Cambio realizado**: Agregados helpers serializar_comision_resumen y obtener_ticket_activo para exponer comision y ticket_numero
+- **Motivo**: Permitir mostrar punto y estado de ticket en Conductores y Vehiculos sin romper OptionItem
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 21:57] — Renombrado de serializers O a LO
+- **Zonas afectadas**: AlcConductorSerializerLO, AlcVehiculoCiudadanoSerializerLO
+- **Cambio realizado**: Renombrados serializers de listado+opcion de O a LO
+- **Motivo**: Alinear nomenclatura al incluir comision y ticket_numero
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 22:10] — Eliminado comision de serializers LO
+- **Zonas afectadas**: AlcConductorSerializerLO, AlcVehiculoCiudadanoSerializerLO
+- **Cambio realizado**: Quitado comision y helper extraer_comision_resumen dejando id, descripcion y ticket_numero
+- **Motivo**: Evitar payload redundante en Android donde comision ya esta seleccionada
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 22:22] — Agregado media estandar en serializers LO
+- **Zonas afectadas**: AlcConductorSerializerLO, AlcVehiculoCiudadanoSerializerLO
+- **Cambio realizado**: Heredado MediaSerializerMixinR y agregado media a fields
+- **Motivo**: Seguir estandar media del proyecto usando prefetch_related existente
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

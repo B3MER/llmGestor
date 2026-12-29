@@ -65,3 +65,9 @@
 - **Cambio realizado**: Eliminacion de CAMPOS_ENVIO_APOYO y precarga en reset con eliminacion de prop edit
 - **Motivo**: Aprovechar dirtyFields nativo y permitir edicion de texto
 - **Estado**: PASS
+
+### [2026-12-18 21:06] — Estandarizado formatoComision en encabezado
+- **Zonas afectadas**: Encabezado Servicio
+- **Cambio realizado**: Reemplazada concatenacion manual por formatoComision(comision) y limpiado import
+- **Motivo**: Estandarizar formato de comision en una sola linea
+- **Estado**: 0 errores, verificado.

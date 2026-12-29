@@ -23,3 +23,9 @@
 - **Cambio realizado**: Implementacion integral de seguridad, sesiones JWT, media privada, soft-delete parcial y versionado optimista
 - **Motivo**: Correccion pre-lanzamiento aprobada (chile)
 - **Estado**: ok
+
+### [2026-12-27 12:55] — Representacion canonica descripcion_opcion en modelos
+- **Zonas afectadas**: Vehiculo, AlcJornada, AlcUbicacionComision
+- **Cambio realizado**: Normalizacion de descripcion_opcion para Vehiculo (placa - marca submarca), AlcJornada y AlcUbicacionComision
+- **Motivo**: Proveer etiquetas canonicas SSOT desde el dominio sin concatenacion en cliente
+- **Estado**: 0 errores, gatekeeper PASS.

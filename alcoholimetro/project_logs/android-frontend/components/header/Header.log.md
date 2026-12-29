@@ -36,8 +36,16 @@
 - **Motivo**: Simplificacion sin afectar memoizacion ni API publica
 - **Estado**: OK
 
+<<<<<<< Updated upstream
 ### [2026-12-17 13:02] — Homologar altura de Header a h-12
 - **Zonas afectadas**: Contenedor interno Header
 - **Cambio realizado**: Cambiada altura de h-11 a h-12
 - **Motivo**: Alinear altura con ServiciosHeader y AlcoholimetroServicioHeader
 - **Estado**: PASS
+=======
+### [2026-12-18 22:54] — LongPress en icono de usuario solo movil y admin
+- **Zonas afectadas**: HeaderProps, Pressable usuario
+- **Cambio realizado**: Agregado onUserLongPress activo solo en movil y para isSuperUser
+- **Motivo**: Abrir Sheet de servidor de pruebas
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

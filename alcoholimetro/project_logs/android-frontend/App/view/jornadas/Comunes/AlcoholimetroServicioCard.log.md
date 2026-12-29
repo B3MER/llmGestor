@@ -48,6 +48,7 @@
 - **Motivo**: Liberar esquina inferior derecha para botones de Card.web
 - **Estado**: OK
 
+<<<<<<< Updated upstream
 ### [2026-12-18 13:03] — Adaptar estilos web h-full y hover:border-static en AlcoholimetroServicioCard
 - **Zonas afectadas**: AlcoholimetroServicioCard
 - **Cambio realizado**: Condicionado cardStyle y padding para web manteniendo mb-3 en movil
@@ -71,3 +72,28 @@
 - **Cambio realizado**: Ampliado textoUbicacion de 1 a 2 lineas.
 - **Motivo**: Distinguir colonias largas desde lista
 - **Estado**: PASS
+=======
+### [2026-12-18 18:44] — Refactor responsive y tipado estricto
+- **Zonas afectadas**: Header, Badges, Ubicacion, Footer, Props genericas
+- **Cambio realizado**: Tipado generico ComisionCardItem sin any; layout responsive por secciones (header con icono, badges, bloque de ubicacion y footer de personal)
+- **Motivo**: Mejorar responsive movil/web siguiendo KISS y DRY
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 19:01] — Cambio de Badge secondary a muted
+- **Zonas afectadas**: Badges cuadrante y sector
+- **Cambio realizado**: Reemplazado variant secondary por muted
+- **Motivo**: Evitar badges secondary/primary en todo el proyecto
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 19:02] — Retiro de bordes divisores internos en Card
+- **Zonas afectadas**: Secciones internas
+- **Cambio realizado**: Eliminados border-b y border-t internos conservando espaciado
+- **Motivo**: Evitar redundancia con el divisor y footer nativos de Card.tsx
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 19:14] — Importacion de ComisionCardItem desde types
+- **Zonas afectadas**: Imports
+- **Cambio realizado**: Importado ComisionCardItem desde ../types
+- **Motivo**: Cumplir centralizacion de contratos
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

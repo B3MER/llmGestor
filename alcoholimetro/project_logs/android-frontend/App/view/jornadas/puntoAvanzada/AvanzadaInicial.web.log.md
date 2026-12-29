@@ -78,6 +78,7 @@
 - **Motivo**: Evitar peticiones duplicadas de pestañas web ocultas sin crear sobre-logica
 - **Estado**: OK
 
+<<<<<<< Updated upstream
 ### [2026-12-15 14:13] — Deduplicacion de listeners WS y cobertura de conductor
 - **Zonas afectadas**: useEffect listeners WS
 - **Cambio realizado**: Eliminados unsubPrueba/Remision/Ontario/Designado y agregado unsubConductor
@@ -95,3 +96,10 @@
 - **Cambio realizado**: Migrado a ApiResource/ApiGateway/RealtimeClient con AbortSignal, eliminado useRefreshControl/obtenerIdO/obtenerDescripcionO/casts as/any y fallbacks ciegos
 - **Motivo**: Homologacion final pre-produccion POO + KISS + Zero Fallbacks
 - **Estado**: 0 errores tsc --noEmit, verificado.
+=======
+### [2026-12-18 21:06] — Actualizado import y uso de formatoComision
+- **Zonas afectadas**: opcionesComision
+- **Cambio realizado**: Renombrado formatearOpcionComision a formatoComision
+- **Motivo**: Homologar con utilitario estandar
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

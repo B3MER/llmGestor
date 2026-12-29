@@ -84,6 +84,7 @@
 - **Motivo**: Simplificacion sin afectar memoizacion ni logica de negocio
 - **Estado**: OK
 
+<<<<<<< Updated upstream
 ### [2026-12-18 13:03] — Adaptar estilos web h-full y hover:border-static en IncidenciaCard
 - **Zonas afectadas**: IncidenciaCard
 - **Cambio realizado**: Condicionado cardStyle y padding para web manteniendo mb-3 en movil
@@ -101,3 +102,22 @@
 - **Cambio realizado**: Invertidos iLeft/onLeft (Pencil/neutral) e iRight/onRight (Trash2/danger) para homologar con Personal y Unidades.
 - **Motivo**: Estandarizacion UX de acciones en tarjetas 3.1-3.4
 - **Estado**: PASS
+=======
+### [2026-12-18 19:02] — Retiro de bordes divisores internos en Card
+- **Zonas afectadas**: Secciones internas
+- **Cambio realizado**: Eliminados border-b y border-t internos conservando espaciado
+- **Motivo**: Evitar redundancia con el divisor y footer nativos de Card.tsx
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 21:14] — Refactor UX/UI KISS y DRY de IncidenciaCard
+- **Zonas afectadas**: IncidenciaCard, Imports
+- **Cambio realizado**: Header compacto con avatar 40x40 y titulo full width; Vehiculo, Boleta y Ticket en metaRows limpias; badges exclusivos para dictamen (mg/L, Renuente, Cero Tolerancia con day/uncheck); eliminado fallback ciego de 0 mg/L y export muerto MediaThumbnail; homologado rounded-xl y padding
+- **Motivo**: Homologar 3.3 con 3.1 y 3.2 aplicando KISS, DRY y Zero Fallbacks
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 22:14] — Reemplazo de day por chart-3 en Cero Tolerancia
+- **Zonas afectadas**: IncidenciaCard
+- **Cambio realizado**: Cambiado variant day por chart-3 cuando no es infractor
+- **Motivo**: Cumplir regla de prohibicion de day/night fuera de turnos
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

@@ -35,3 +35,9 @@
 - **Cambio realizado**: Se agrego guarda isFocused y crearInvalidacionDebounced(200ms) en listeners WS Web
 - **Motivo**: Evitar 4+ GET /jornada-resumen/ simultaneos ante 1 PATCH movil
 - **Estado**: OK
+
+### [2026-12-18 21:06] — Renombrado a formatoComision sin parentesis
+- **Zonas afectadas**: formatoComision
+- **Cambio realizado**: Renombrado formatearOpcionComision a formatoComision y cambiado retorno a base turno sin parentesis
+- **Motivo**: Estandarizar formato de comision en una sola linea
+- **Estado**: 0 errores, verificado.

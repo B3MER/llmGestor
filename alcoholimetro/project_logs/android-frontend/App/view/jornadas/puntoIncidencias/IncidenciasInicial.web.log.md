@@ -48,6 +48,7 @@
 - **Motivo**: Evitar peticiones duplicadas de pestañas web ocultas sin crear sobre-logica
 - **Estado**: OK
 
+<<<<<<< Updated upstream
 ### [2026-12-17 15:23] — Homologar vista web con estandar Inicial.web
 - **Zonas afectadas**: hayFiltrosActivos, contenedor de filtros, memo
 - **Cambio realizado**: Extraido hayFiltrosActivos, alineado contenedor con items-end y envuelto export en memo
@@ -65,3 +66,10 @@
 - **Cambio realizado**: Reemplazado import y uso de WebCardGrid por CardGrid tras revertir unificacion 3.3.
 - **Motivo**: Compatibilidad con CardGrid en stage
 - **Estado**: PASS
+=======
+### [2026-12-18 21:06] — Actualizado import y uso de formatoComision
+- **Zonas afectadas**: opcionesComision
+- **Cambio realizado**: Renombrado formatearOpcionComision a formatoComision
+- **Motivo**: Homologar con utilitario estandar
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

@@ -22,6 +22,8 @@ Este documento es el **Harness Central y Despachador Universal** para gestionar 
    - **`skills/<categoria>/<skill>.skill.md` (PATRÓN DORADO)**:
      * Responde exclusivamente al **CÓMO**: código de referencia (Golden Path), flujos técnicos, recetas de emisión/suscripción y anti-patrones.
    - **Vinculación Declarativa**: El contrato de responsabilidad simplemente declara su conformidad con las skills requeridas (ej. *"Debe cumplir con el protocolo de emisión de `realtime_sync.skill.md`"*), manteniendo un único punto canónico de verdad sin riesgo de desfasarse.
+   - **Skill Transversal Permanente (`skills/standards/agentic_pragmatism_standards.skill.md`)**:
+     * Aplica en **todo momento** (`Archivos: *`) sobre cualquier proyecto, plano o capa (Formularios, Vistas, Componentes, Red/Caché) para garantizar Lenguaje Ubicuo (DDD), SoC, SRP, SSOT, FSD y prevención de antipatrones.
 
 ---
 

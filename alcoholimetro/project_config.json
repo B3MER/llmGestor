@@ -10,6 +10,11 @@
       "type": "react-native",
       "language": "typescript"
     },
+    "desktop-frontend": {
+      "path": "frontend",
+      "type": "vue3-tauri2",
+      "language": "javascript"
+    },
     "backend": {
       "path": "backend",
       "type": "django",

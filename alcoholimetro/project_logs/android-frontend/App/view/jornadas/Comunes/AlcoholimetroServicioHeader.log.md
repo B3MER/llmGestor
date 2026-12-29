@@ -54,6 +54,7 @@
 - **Motivo**: Sincronizar formulario del lapiz en header ante cambios remotos
 - **Estado**: 0 errores
 
+<<<<<<< Updated upstream
 ### [2026-12-15 14:13] — Guard useIsFocused en listener WS
 - **Zonas afectadas**: useEffect listener jornada-comision
 - **Cambio realizado**: Agregado guard !isFocused con useIsFocused
@@ -65,3 +66,10 @@
 - **Cambio realizado**: Ampliados botones Replace/Pencil de h-7 w-7 a h-9 w-9 (icon 15px).
 - **Motivo**: Mejorar ergonomia tactil en campo
 - **Estado**: PASS
+=======
+### [2026-12-18 21:06] — Estandarizado formatoComision en alerta de cierre
+- **Zonas afectadas**: alertaBasica
+- **Cambio realizado**: Reemplazada concatenacion manual por formatoComision(comisionSeleccionada)
+- **Motivo**: Estandarizar formato de comision en una sola linea
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

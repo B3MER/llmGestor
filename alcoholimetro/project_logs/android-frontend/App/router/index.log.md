@@ -18,6 +18,7 @@
 - **Motivo**: Cumplir DRY y KISS en navegacion movil/web
 - **Estado**: Completado
 
+<<<<<<< Updated upstream
 ### [2026-12-17 13:16] — Usar verificarActualizacionApp desde helpers y Login desde system
 - **Zonas afectadas**: imports y SystemSettings listener
 - **Cambio realizado**: Eliminada logica inline de actualizacion y actualizado import a App/view/system/Login
@@ -29,3 +30,10 @@
 - **Cambio realizado**: Reemplazado #3b82f6 por rawColors.light.primary.
 - **Motivo**: Eliminar colores hardcoded fuera de tokens
 - **Estado**: PASS
+=======
+### [2026-12-18 22:54] — Integracion de ServerConfigSheet en movil
+- **Zonas afectadas**: MiMenuInferior
+- **Cambio realizado**: Conectado onUserLongPress y montaje condicional de ServerConfigSheet solo movil y admin
+- **Motivo**: Habilitar cambio de servidor desde Header
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

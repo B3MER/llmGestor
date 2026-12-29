@@ -32,7 +32,9 @@ El script retornará en un solo bloque estructurado (~400 tokens):
    - Toda necesidad técnica cubierta por `project_functions/` debe importarse directamente de su archivo canónico.
 3. **Cero Comentarios y Cero Fallbacks**:
    - Reglas inmutables de `GEMINI.md`: cero comentarios en el código, cero fallbacks ciegos y cero errores de TypeScript.
-4. **Git de Solo Lectura**:
+4. **Skill Transversal de Estandarización y DDD**:
+   - Cumplir en todo momento con `~/llmGestor/skills/standards/agentic_pragmatism_standards.skill.md` (Lenguaje Ubicuo de DDD, SoC, SRP, SSOT, FSD y evaluación de antipatrones por capa).
+5. **Git de Solo Lectura**:
    - Prohibido alterar el estado de Git (`git add`, `git commit`, `git checkout`).
 
 ---

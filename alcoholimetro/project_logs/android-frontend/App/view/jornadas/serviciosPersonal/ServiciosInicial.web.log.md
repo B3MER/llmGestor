@@ -96,6 +96,7 @@
 - **Motivo**: Evitar peticiones duplicadas de pestañas web ocultas sin crear sobre-logica
 - **Estado**: OK
 
+<<<<<<< Updated upstream
 ### [2026-12-17 13:02] — Agregar cierre/inicio de jornada en barra de acciones web
 - **Zonas afectadas**: useMutation jornada/alternar y barra Filtros
 - **Cambio realizado**: Agregados botones Finalizar/Iniciar jornada para isSuperUser junto a Nuevo servicio con fallback offline
@@ -143,3 +144,10 @@
 - **Cambio realizado**: Migrado a ApiResource/ApiGateway/RealtimeClient con AbortSignal, eliminado useRefreshControl/obtenerIdO/obtenerDescripcionO/casts as/any y fallbacks ciegos
 - **Motivo**: Homologacion final pre-produccion POO + KISS + Zero Fallbacks
 - **Estado**: 0 errores tsc --noEmit, verificado.
+=======
+### [2026-12-18 21:06] — Estandarizado formatoComision en alerta de eliminacion
+- **Zonas afectadas**: alertaBasica
+- **Cambio realizado**: Reemplazada concatenacion manual por formatoComision(comision)
+- **Motivo**: Estandarizar formato de comision en una sola linea
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

@@ -137,3 +137,31 @@ Es el núcleo legal y de derechos humanos del programa:
   - Implementación del Harness Agéntico (`llmGestor`) con índices y contratos de responsabilidad.
 * **Fase 3 (Futura)**:
   - Modo Offline-First con base de datos local SQLite / WatermelonDB para garantizar captura continua en zonas sin cobertura celular, con sincronización por lotes en segundo plano.
+
+---
+
+## 5. Reglas de Tokens Semánticos y UI
+
+1. **Prohibición de `day` y `night` fuera de contexto temporal**:
+   - Los tokens `day` (`bg-day`, `day-foreground`, `variant="day"`) y `night` (`bg-night`, `night-foreground`, `variant="night"`) están **estrictamente prohibidos** en cualquier componente, salvo que hagan alusión directa a turnos o ciclos **Diurno / Nocturno** (día/noche o tema claro/oscuro).
+2. **Uso exclusivo de `primary` y `secondary` en elementos del sistema**:
+   - Los tokens `primary` y `secondary` quedan reservados exclusivamente para controles propios del sistema (botones, sombreados de menús, modales, etc.) y están **prohibidos** en cards de dominio o badges.
+3. **Uso exclusivo de `static` en elementos no interactivos**:
+   - El token `static` no debe usarse como indicador principal en cards o elementos que tengan acciones (`onPress`, `onEdit`, `onDelete` o swipe).
+4. **Tokens del tema**:
+   - Usar exclusivamente los tokens semánticos definidos en `tailwind.config.js` y `BadgeVariant` (evitando colores arbitrarios hardcodeados).
+
+---
+
+## 6. Estándar de Formato de Servicios / Comisiones y Detalle
+
+1. **Formato canónico del título (`Servicio - Clave Turno`)**:
+   - Todo título visible de una comisión o servicio (cards, encabezados de modal y selectores) debe formarse con `formatoComision`: `Servicio - Clave Turno` cuando exista `clave`, o `Servicio Turno` cuando no exista `clave` (nunca mostrar la clave separada al margen del turno ni concatenar el sector como título principal).
+2. **Omisión de metadatos internos y redundancia en tablas de detalle**:
+   - No exponer `ID #` ni `Versión` en la interfaz operativa del modal de detalle.
+   - El campo `Turno` (`Diurno` / `Nocturno`) se expresa en el título y en el badge/borde de cabecera de la ficha, por lo que **no** debe repetirse como fila dentro de la tabla de detalles de ubicación.
+3. **Filtros opcionales con `null` + `placeholder` (prohibido `'TODOS'`)**:
+   - Los filtros opcionales (`Turno`, `Estado del servicio`, `Sector / UPC`, etc.) deben inicializarse en `null` y mostrar su `placeholder` (`"Todos"` / `clearable`), sin inyectar opciones sintéticas `{ id: 'TODOS' }`.
+   - Excepción contextual: `Jornada` mantiene siempre una selección activa por defecto (`jornadaActiva`), restaurándose a ella al limpiar filtros.
+4. **Alineación en grids de filtros y formularios (`items-start`)**:
+   - Todo contenedor `grid` que agrupe campos con `FieldShell` (`TextInput`, `SelectInput`, `Combobox`, `TextArea`) debe usar **`items-start`** (nunca `items-end`), evitando que contadores (`max-length`) o mensajes de error debajo de un campo desfasen verticalmente el resto de la fila.

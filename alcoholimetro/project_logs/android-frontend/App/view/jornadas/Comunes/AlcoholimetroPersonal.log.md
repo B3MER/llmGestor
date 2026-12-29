@@ -30,6 +30,7 @@
 - **Motivo**: Reservar variant secondary solo para Badge de punto
 - **Estado**: OK
 
+<<<<<<< Updated upstream
 ### [2026-12-18 13:03] — Adaptar estilos web h-full y hover:border-static en AlcoholimetroPersonal
 - **Zonas afectadas**: AlcoholimetroPersonal
 - **Cambio realizado**: Condicionado cardStyle y padding para web manteniendo mb-3 en movil
@@ -53,3 +54,40 @@
 - **Cambio realizado**: Eliminado truncado en metaRows y ampliado nombre a 3 lineas al no existir Sheet.
 - **Motivo**: Lectura completa de punto y vehiculo en tarjeta
 - **Estado**: PASS
+=======
+### [2026-12-18 18:54] — Refactor responsive y tipado estricto
+- **Zonas afectadas**: Header, Badges, Props genericas
+- **Cambio realizado**: Separado header (icono + titulo full width) del bloque de badges flex-wrap; eliminado any con PersonalCardItem y obtenerDescripcionO; dot nativo active cuando existe
+- **Motivo**: Corregir layout apretado en Android y Desktop sin overfitting
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 18:59] — Jerarquia visual sobria y metadata estructurada
+- **Zonas afectadas**: ROLES_PERSONAL_CONFIG, Header, metaRows, Badges
+- **Cambio realizado**: Pasado Punto y Vehiculo a filas de metadata limpia; paleta sobria de roles (info para Responsable, secondary para resto); header min-h-[44px] y dot active solo con interaccion
+- **Motivo**: Eliminar ruido visual tipo arcoiris y alinear tarjetas en Estado de Fuerza
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 19:01] — Cambio de Badge secondary a muted
+- **Zonas afectadas**: ROLES_PERSONAL_CONFIG
+- **Cambio realizado**: Reemplazado variant secondary por muted en roles neutros
+- **Motivo**: Evitar badges amarillos/primary en todo el proyecto
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 19:02] — Retiro de bordes divisores internos en Card
+- **Zonas afectadas**: Secciones internas
+- **Cambio realizado**: Eliminados border-b y border-t internos conservando espaciado
+- **Motivo**: Evitar redundancia con el divisor y footer nativos de Card.tsx
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 19:14] — Highlight de tecnico y encargado y border-l web
+- **Zonas afectadas**: ROLES_PERSONAL_CONFIG, bgLine
+- **Cambio realizado**: Responsable y Tecnico aplicador con variant uncheck; border-l-indigo-500 en web de solo lectura; tipos importados desde types
+- **Motivo**: Homologar highlight de alerta y color de Alcoholimetro en web 3.2
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 19:15] — Cambio de color de highlight a amarillo day
+- **Zonas afectadas**: ROLES_PERSONAL_CONFIG
+- **Cambio realizado**: Cambiado variant de Responsable y Tecnico aplicador de uncheck a day
+- **Motivo**: Usar color amarillo de alerta en los roles destacados
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

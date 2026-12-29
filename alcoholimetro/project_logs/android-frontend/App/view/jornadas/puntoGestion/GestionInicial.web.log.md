@@ -72,6 +72,7 @@
 - **Motivo**: Evitar peticiones duplicadas de pestañas web ocultas sin crear sobre-logica
 - **Estado**: OK
 
+<<<<<<< Updated upstream
 ### [2026-12-17 15:23] — Homologar vista web con estandar Inicial.web
 - **Zonas afectadas**: hayFiltrosActivos, contenedor de filtros, memo
 - **Cambio realizado**: Extraido hayFiltrosActivos, alineado contenedor con items-end y envuelto export en memo
@@ -95,3 +96,16 @@
 - **Cambio realizado**: Migrado a ApiResource/ApiGateway/RealtimeClient con AbortSignal, eliminado useRefreshControl/obtenerIdO/obtenerDescripcionO/casts as/any y fallbacks ciegos
 - **Motivo**: Homologacion final pre-produccion POO + KISS + Zero Fallbacks
 - **Estado**: 0 errores tsc --noEmit, verificado.
+=======
+### [2026-12-18 19:14] — Orden de InfoCards en web 3.2
+- **Zonas afectadas**: Resumen InfoCards
+- **Cambio realizado**: Ordenado InfoCards: Estado de fuerza -> Unidades -> Alcoholimetro -> UPC -> UPM -> Ateneas
+- **Motivo**: Homologar orden con movil
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 21:06] — Actualizado import y uso de formatoComision
+- **Zonas afectadas**: comisionesMap, opcionesComision
+- **Cambio realizado**: Renombrado formatearOpcionComision a formatoComision
+- **Motivo**: Homologar con utilitario estandar
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

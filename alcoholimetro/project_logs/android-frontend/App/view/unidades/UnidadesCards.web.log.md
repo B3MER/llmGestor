@@ -48,6 +48,18 @@
 - **Motivo**: Feedback visual de borde en hover
 - **Estado**: PASS
 
+### [2026-12-18 18:35] — Homologación de Card de Unidades
+- **Zonas afectadas**: UnidadCard
+- **Cambio realizado**: Eliminado Badge Activa/Inactiva y activado dot nativo de Card (active={item.activo})
+- **Motivo**: Homologar tarjetas de personal y unidades usando el indicador nativo de Card
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 19:02] — Retiro de bordes divisores internos en Card
+- **Zonas afectadas**: Secciones internas
+- **Cambio realizado**: Eliminados border-b y border-t internos conservando espaciado
+- **Motivo**: Evitar redundancia con el divisor y footer nativos de Card.tsx
+- **Estado**: 0 errores, verificado.
+
 ### [2026-12-25 07:24] — Pase quirurgico POO KISS DRY sin fallbacks
 - **Zonas afectadas**: Servicios, queries, mutaciones y tipado estricto
 - **Cambio realizado**: Migrado a ApiResource/ApiGateway/RealtimeClient con AbortSignal, eliminado useRefreshControl/obtenerIdO/obtenerDescripcionO/casts as/any y fallbacks ciegos

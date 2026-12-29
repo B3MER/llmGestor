@@ -102,6 +102,7 @@
 - **Motivo**: Simplificacion sin afectar memoizacion ni logica de negocio
 - **Estado**: OK
 
+<<<<<<< Updated upstream
 ### [2026-12-15 14:13] — Fallback offline en handleSuccessSave
 - **Zonas afectadas**: handleSuccessSave
 - **Cambio realizado**: Agregado if (wsService.socket?.readyState !== 1) invalidando jornada-prueba y jornada-resumen
@@ -113,3 +114,10 @@
 - **Cambio realizado**: Absorbida variante IncidenciasInicial.web.tsx con CardGrid, IncidenciasFiltros, Title y Pagination; eliminado .web.tsx.
 - **Motivo**: Eliminar duplicacion de codigo en 3.3 conservando FlatList movil
 - **Estado**: PASS
+=======
+### [2026-12-18 21:51] — Listado completo y filtrado local para SelectInput
+- **Zonas afectadas**: opcionesMenu, listaConductores, listaVehiculos, IncidenciasTicketForm
+- **Cambio realizado**: Quitado sin_prueba: true; filtrado local ticket_numero === null para SelectInput; renombrado menu a Conductores y Vehiculos
+- **Motivo**: Visualizar todos los conductores y vehiculos del punto y mantener selects solo con disponibles
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

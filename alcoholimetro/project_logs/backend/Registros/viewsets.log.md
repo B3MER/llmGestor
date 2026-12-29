@@ -216,6 +216,7 @@
 - **Motivo**: Eliminar transaction.atomic y select_for_update duplicados
 - **Estado**: ok
 
+<<<<<<< Updated upstream
 ### [2026-12-15 14:25] — Eliminar emision WS duplicada comision y global_broadcast
 - **Zonas afectadas**: AlcJornadaViewSet y AlcUbicacionComisionViewSet
 - **Cambio realizado**: Eliminada emision a comision_<id> cuando ya se emite emitir_ws_global y removida doble emision jornada-incidencia-transporte en reubicacion
@@ -263,3 +264,16 @@
 - **Cambio realizado**: Agregado .prefetch_related('media') para evitar N+1 al serializar listado
 - **Motivo**: Evitar consultas N+1 al incluir media en VehiculoSerializerL
 - **Estado**: PASS
+=======
+### [2026-12-18 21:51] — Prefetch de pruebas activas en conductor y vehiculo
+- **Zonas afectadas**: AlcConductorViewSet, AlcVehiculoCiudadanoViewSet
+- **Cambio realizado**: Agregado Prefetch de pruebas activas en get_queryset para evitar N+1 al serializar ticket_numero
+- **Motivo**: Exponer estado de ticket en listado sin consultas extra
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 21:57] — Uso de serializers LO en list
+- **Zonas afectadas**: AlcConductorViewSet, AlcVehiculoCiudadanoViewSet
+- **Cambio realizado**: Actualizados imports y serial list a AlcConductorSerializerLO y AlcVehiculoCiudadanoSerializerLO
+- **Motivo**: Alinear nomenclatura con serializers.py
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes

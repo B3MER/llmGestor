@@ -54,6 +54,7 @@
 - **Motivo**: Simplificacion sin afectar memoizacion ni logica de negocio
 - **Estado**: OK
 
+<<<<<<< Updated upstream
 ### [2026-12-18 13:03] — Adaptar estilos web h-full y hover:border-static en ApoyoCard
 - **Zonas afectadas**: ApoyoCard
 - **Cambio realizado**: Condicionado cardStyle y padding para web manteniendo mb-3 en movil
@@ -77,3 +78,34 @@
 - **Cambio realizado**: Eliminado truncado en metaRows y ampliado tituloPersonal a 3 lineas al no existir Sheet.
 - **Motivo**: Evitar perdida de adscripcion y vehiculo en campo
 - **Estado**: PASS
+=======
+### [2026-12-18 18:54] — Homologacion responsive de ApoyoCard
+- **Zonas afectadas**: ApoyoCard, renderItem
+- **Cambio realizado**: Separado header (icono + titulo) del bloque de badges a ancho completo; corregido contraste de icono y eliminado wrapper memo redundante
+- **Motivo**: Homologar ApoyoCard con AlcoholimetroPersonal para Android y Desktop
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 18:59] — Jerarquia visual sobria en ApoyoCard
+- **Zonas afectadas**: ApoyoCard
+- **Cambio realizado**: Pasado Punto, Vehiculo y Adscripcion a filas de metadata limpia; rol con badge secondary sobrio y header min-h-[44px]
+- **Motivo**: Homologar ApoyoCard con AlcoholimetroPersonal y eliminar ruido visual
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 19:01] — Cambio de Badge secondary a muted
+- **Zonas afectadas**: ApoyoCard
+- **Cambio realizado**: Reemplazado variant secondary por muted en badge de Rol
+- **Motivo**: Evitar badges secondary/primary en todo el proyecto
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 19:02] — Retiro de bordes divisores internos en Card
+- **Zonas afectadas**: Secciones internas
+- **Cambio realizado**: Eliminados border-b y border-t internos conservando espaciado
+- **Motivo**: Evitar redundancia con el divisor y footer nativos de Card.tsx
+- **Estado**: 0 errores, verificado.
+
+### [2026-12-18 19:14] — Orden de InfoCards y badge de rol en ApoyoCard
+- **Zonas afectadas**: ApoyoCard, statsGrupos, areaAccent
+- **Cambio realizado**: Orden Estado de fuerza -> Unidades -> Alcoholimetro -> resto; ApoyoCard muestra solo rol con icono ShieldCheck; limpiado areaAccent
+- **Motivo**: Homologar orden movil/web y estilo de rol en ApoyoCard
+- **Estado**: 0 errores, verificado.
+>>>>>>> Stashed changes
