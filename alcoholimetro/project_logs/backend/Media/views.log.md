@@ -17,3 +17,9 @@
 - **Cambio realizado**: Extraccion de validacion compartida y creacion de MediaArchivoAuthView que valida JWT, permisos y ruta segura desde X-Forwarded-Uri devolviendo cabeceras X-Media-*
 - **Motivo**: Permitir offload nativo de archivos protegidos en Caddy 2 sin pasar bytes por Python ni warning ASGI
 - **Estado**: 0 errores, universal_gatekeeper.py PASS.
+
+### [2026-12-30 09:37] — Estrategia dual X-Accel-Redirect y AsyncFileResponse para ASGI
+- **Zonas afectadas**: _aplicar_cabeceras_seguridad, AsyncFileResponse, MediaArchivoView
+- **Cambio realizado**: Implementacion de offload X-Accel-Redirect ante X-Accel-Capable y adaptador AsyncFileResponse con chunks asincronos de 64 KiB en ASGIRequest y FileResponse sincrono en WSGIRequest
+- **Motivo**: Erradicar Warning de StreamingHttpResponse en django/core/handlers/asgi.py:326 y carga completa en RAM manteniendo compatibilidad total con tests y desarrollo directo
+- **Estado**: 0 errores, universal_gatekeeper.py PASS, Media.tests 2/2 OK, 0 warnings ASGI/WSGI.
