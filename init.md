@@ -32,6 +32,8 @@ Este documento es el **Harness Central y Despachador Universal** para gestionar 
 ### ESCENARIO 1: Intervención en Proyecto Existente (Día a Día)
 * **Cuándo aplica**: Cuando el usuario solicita modificar, refactorizar o depurar un archivo de un proyecto registrado (ej. `alcoholimetro`).
 * **Protocolo de Acción**:
+  0. **Revisar Pizarrón de Notas del Proyecto (`PIZARRON.md`)**:
+     Antes de continuar o planear cambios, leer `~/llmGestor/<nombre_proyecto>/PIZARRON.md` si existe para respetar avisos, relevos e inmutabilidades temporales entre agentes.
   1. **Despacho JIT y Resolución Retrospectiva**:
      El agente puede invocar el despachador de forma explícita o automática:
      ```bash

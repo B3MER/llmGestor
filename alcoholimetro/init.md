@@ -6,6 +6,8 @@ Este archivo es el **punto de entrada operativo (*Entry Point*)** para cualquier
 
 ## 1. Protocolo de Inicio de Tarea (JIT Context Retrieval)
 
+Antes de continuar o planear cualquier cambio, el agente debe revisar **`~/llmGestor/alcoholimetro/PIZARRON.md`** (notas y restricciones vigentes entre agentes, incluidas inmutabilidades temporales).
+
 Cuando el usuario solicite crear, modificar o refactorizar un archivo en el proyecto, el agente debe ejecutar inmediatamente:
 
 ```bash

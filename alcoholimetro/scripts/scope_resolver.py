@@ -115,11 +115,18 @@ def resolve_scope(rel_path, intention=""):
     md_name = f"{base}.md"
     log_name = f"{base}.log.md"
 
+    board_path = os.path.join(GESTOR_ROOT, "PIZARRON.md")
     resp_path = os.path.join(RESP_DIR, md_name)
     index_path = os.path.join(INDEX_DIR, md_name)
     log_path = os.path.join(LOGS_DIR, log_name)
 
     output = [f"# Paquete de Contexto Agéntico (JIT Scope): {rel_path}\n"]
+
+    if os.path.exists(board_path):
+        with open(board_path, "r", encoding="utf-8") as f:
+            output.append("## 0. Pizarrón de Notas entre Agentes (LEER ANTES DE CONTINUAR)")
+            output.append(f.read().strip())
+            output.append("\n---\n")
 
     if os.path.exists(resp_path):
         with open(resp_path, "r", encoding="utf-8") as f:
