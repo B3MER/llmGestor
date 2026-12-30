@@ -11,3 +11,9 @@
 - **Cambio realizado**: Reemplazo de FileResponse por StreamingHttpResponse con generador asincrono en bloques de 64 KiB y cabeceras Content-Disposition y Content-Length explicitas
 - **Motivo**: Eliminar Warning de Django ASGI por consumo sincrono de StreamingHttpResponse sin cargar archivos en RAM
 - **Estado**: 0 errores, universal_gatekeeper.py PASS.
+
+### [2026-12-30 08:19] — Endpoint forward_auth para offload de media en Caddy 2
+- **Zonas afectadas**: _resolver_archivo_media, MediaArchivoAuthView, MediaArchivoView
+- **Cambio realizado**: Extraccion de validacion compartida y creacion de MediaArchivoAuthView que valida JWT, permisos y ruta segura desde X-Forwarded-Uri devolviendo cabeceras X-Media-*
+- **Motivo**: Permitir offload nativo de archivos protegidos en Caddy 2 sin pasar bytes por Python ni warning ASGI
+- **Estado**: 0 errores, universal_gatekeeper.py PASS.
