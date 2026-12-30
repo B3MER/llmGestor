@@ -1,0 +1,7 @@
+# Registro de Modificaciones: views.py
+
+### [2026-12-30 07:44] — Correccion 406 Not Acceptable en MediaArchivoView
+- **Zonas afectadas**: BinaryPassthroughRenderer, PdfMediaRenderer, PngMediaRenderer, JpegMediaRenderer, WebpMediaRenderer, MediaArchivoView.renderer_classes
+- **Cambio realizado**: Declaracion de renderers binarios junto a JSONRenderer para tipos MIME permitidos
+- **Motivo**: Evitar rechazo DRF 406 cuando el cliente envia Accept: image/* o application/pdf
+- **Estado**: 0 errores, universal_gatekeeper.py PASS.
