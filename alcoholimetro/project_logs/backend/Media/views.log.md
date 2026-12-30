@@ -5,3 +5,9 @@
 - **Cambio realizado**: Declaracion de renderers binarios junto a JSONRenderer para tipos MIME permitidos
 - **Motivo**: Evitar rechazo DRF 406 cuando el cliente envia Accept: image/* o application/pdf
 - **Estado**: 0 errores, universal_gatekeeper.py PASS.
+
+### [2026-12-30 07:50] — Streaming asincrono en MediaArchivoView para ASGI
+- **Zonas afectadas**: _iterar_archivo_async, MediaArchivoView.get
+- **Cambio realizado**: Reemplazo de FileResponse por StreamingHttpResponse con generador asincrono en bloques de 64 KiB y cabeceras Content-Disposition y Content-Length explicitas
+- **Motivo**: Eliminar Warning de Django ASGI por consumo sincrono de StreamingHttpResponse sin cargar archivos en RAM
+- **Estado**: 0 errores, universal_gatekeeper.py PASS.
