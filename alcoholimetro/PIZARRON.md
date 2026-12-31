@@ -7,6 +7,8 @@ Este pizarrón contiene avisos operativos vigentes y restricciones temporales. *
 - **[ACTIVO — 2026-12-30] `backend/Catalogos/` (`appCatalogos`) INMUTABLE hasta nuevo aviso.**
   - Queda estrictamente prohibido crear, editar, refactorizar o eliminar archivos dentro de `backend/Catalogos/` hasta que el usuario revoque explícitamente esta nota.
   - Solo se permiten operaciones de lectura y consulta sobre esa app.
+- **[ACTIVO — 2026-12-31] `android-frontend/` (archivos `.tsx`) DEPRECADO.**
+  - El backend actúa como única fuente de verdad (`SSOT`); no mantener compatibilidad ni diseñar contratos alrededor de vistas `.tsx` deprecadas.
 
 ## Estándar Canónico de Serializers (Backend como SSOT)
 
